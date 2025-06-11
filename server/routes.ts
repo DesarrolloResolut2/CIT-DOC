@@ -1,0 +1,173 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { insertDocumentoSchema } from "@shared/schema";
+import multer from "multer";
+import path from "path";
+import fs from "fs";
+
+// Configuración de multer para manejo de archivos
+const uploadDir = path.join(process.cwd(), "uploads");
+
+// Crear directorio de uploads si no existe
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+const storage_multer = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, uploadDir);
+  },
+  filename: (req, file, cb) => {
+    // Generar nombre único para el archivo
+    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1E9);
+    cb(null, file.fieldname + "-" + uniqueSuffix + path.extname(file.originalname));
+  }
+});
+
+const upload = multer({
+  storage: storage_multer,
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10MB límite
+  },
+  fileFilter: (req, file, cb) => {
+    // Solo permitir archivos PDF
+    if (file.mimetype === "application/pdf") {
+      cb(null, true);
+    } else {
+      cb(new Error("Solo se permiten archivos PDF"));
+    }
+  }
+});
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Ruta para obtener todos los centros CIT
+  app.get("/api/centros", async (req, res) => {
+    try {
+      const centros = await storage.getCentros();
+      res.json(centros);
+    } catch (error) {
+      res.status(500).json({ message: "Error al obtener centros" });
+    }
+  });
+
+  // Ruta para obtener un centro específico por ID
+  app.get("/api/centros/:id", async (req, res) => {
+    try {
+      const centro = await storage.getCentro(req.params.id);
+      if (!centro) {
+        return res.status(404).json({ message: "Centro no encontrado" });
+      }
+      res.json(centro);
+    } catch (error) {
+      res.status(500).json({ message: "Error al obtener centro" });
+    }
+  });
+
+  // Ruta para obtener documentos de un centro
+  app.get("/api/centros/:id/documentos", async (req, res) => {
+    try {
+      const documentos = await storage.getDocumentosByCentro(req.params.id);
+      res.json(documentos);
+    } catch (error) {
+      res.status(500).json({ message: "Error al obtener documentos" });
+    }
+  });
+
+  // Ruta para subir un documento a un centro
+  app.post("/api/centros/:id/documentos", upload.single("pdf"), async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "No se ha subido ningún archivo" });
+      }
+
+      // Verificar que el centro existe
+      const centro = await storage.getCentro(req.params.id);
+      if (!centro) {
+        // Eliminar archivo subido si el centro no existe
+        fs.unlinkSync(req.file.path);
+        return res.status(404).json({ message: "Centro no encontrado" });
+      }
+
+      // Crear el documento en la base de datos
+      const documentoData = {
+        centroId: req.params.id,
+        nombre: req.file.originalname,
+        nombreArchivo: req.file.originalname,
+        rutaArchivo: req.file.path,
+        tamano: req.file.size,
+      };
+
+      const resultado = insertDocumentoSchema.safeParse(documentoData);
+      if (!resultado.success) {
+        // Eliminar archivo subido si la validación falla
+        fs.unlinkSync(req.file.path);
+        return res.status(400).json({ message: "Datos de documento inválidos", errors: resultado.error.errors });
+      }
+
+      const documento = await storage.createDocumento(resultado.data);
+      res.status(201).json(documento);
+    } catch (error) {
+      // Eliminar archivo subido en caso de error
+      if (req.file) {
+        fs.unlinkSync(req.file.path);
+      }
+      res.status(500).json({ message: "Error al subir documento" });
+    }
+  });
+
+  // Ruta para descargar un documento
+  app.get("/api/documentos/:id/download", async (req, res) => {
+    try {
+      const documento = await storage.getDocumento(parseInt(req.params.id));
+      if (!documento) {
+        return res.status(404).json({ message: "Documento no encontrado" });
+      }
+
+      // Verificar que el archivo existe
+      if (!fs.existsSync(documento.rutaArchivo)) {
+        return res.status(404).json({ message: "Archivo no encontrado en el servidor" });
+      }
+
+      // Configurar headers para descarga
+      res.setHeader("Content-Disposition", `attachment; filename="${documento.nombreArchivo}"`);
+      res.setHeader("Content-Type", "application/pdf");
+
+      // Enviar archivo
+      res.sendFile(path.resolve(documento.rutaArchivo));
+    } catch (error) {
+      res.status(500).json({ message: "Error al descargar documento" });
+    }
+  });
+
+  // Ruta para eliminar un documento
+  app.delete("/api/documentos/:id", async (req, res) => {
+    try {
+      const documento = await storage.getDocumento(parseInt(req.params.id));
+      if (!documento) {
+        return res.status(404).json({ message: "Documento no encontrado" });
+      }
+
+      // Eliminar archivo del sistema de archivos
+      if (fs.existsSync(documento.rutaArchivo)) {
+        fs.unlinkSync(documento.rutaArchivo);
+      }
+
+      // Eliminar documento de la base de datos
+      const deleted = await storage.deleteDocumento(parseInt(req.params.id));
+      if (!deleted) {
+        return res.status(500).json({ message: "Error al eliminar documento" });
+      }
+
+      res.json({ message: "Documento eliminado correctamente" });
+    } catch (error) {
+      res.status(500).json({ message: "Error al eliminar documento" });
+    }
+  });
+
+  // Servir archivos estáticos (uploads)
+  app.use("/uploads", express.static(uploadDir));
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
