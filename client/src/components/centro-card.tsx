@@ -23,10 +23,10 @@ export default function CentroCard({ centro, onViewDocuments }: CentroCardProps)
   const documentCount = documentos.length;
 
   return (
-    <div className="cit-gradient rounded-xl shadow-md cit-card-hover cit-border border overflow-hidden">
-      <div className="p-6">
-        {/* Encabezado del centro */}
-        <div className="mb-4">
+    <div className="cit-gradient rounded-xl shadow-md cit-card-hover cit-border border overflow-hidden h-full">
+      <div className="p-6 h-full flex flex-col">
+        {/* Encabezado del centro - contenido flexible */}
+        <div className="flex-1">
           <h3 className="text-lg font-semibold text-gray-900 mb-1" style={{ fontFamily: 'Inter, sans-serif' }}>
             {centro.nombre}
           </h3>
@@ -49,7 +49,7 @@ export default function CentroCard({ centro, onViewDocuments }: CentroCardProps)
           </div>
         </div>
         
-        {/* Contador de documentos */}
+        {/* Contador de documentos - fijo en la parte inferior */}
         <div className="mb-4 p-3 bg-white/60 rounded-lg">
           <div className="flex items-center justify-between">
             <span className="text-sm text-gray-600">Documentos</span>
@@ -59,7 +59,7 @@ export default function CentroCard({ centro, onViewDocuments }: CentroCardProps)
           </div>
         </div>
         
-        {/* Botón Ver documentos */}
+        {/* Botón Ver documentos - siempre en la parte inferior */}
         <Button
           onClick={onViewDocuments}
           className="w-full cit-primary hover:cit-primary-dark text-white font-medium transition-colors duration-200"
