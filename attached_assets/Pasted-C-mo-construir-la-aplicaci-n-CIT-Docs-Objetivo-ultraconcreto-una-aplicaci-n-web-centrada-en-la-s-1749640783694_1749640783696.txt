@@ -1,0 +1,163 @@
+Cómo construir la aplicación “CIT Docs”
+
+Objetivo ultraconcreto: una aplicación web centrada en la subida y consulta de documentos PDF.
+Tendrá una única vista llamada RED CIT, con 12 tarjetas ―una por centro― donde cada tarjeta muestra la información básica del centro y ofrece un botón/área para cargar y listar PDFs asociados.
+
+1. Alcance y roles principales
+Rol	Qué hace en la app
+Visitante autenticado	• Navega por la pestaña RED CIT.
+• Sube PDFs a los centros que gestiona.
+• Descarga o previsualiza los PDFs ya cargados.
+Administrador	• Todo lo anterior + permiso para eliminar PDFs y editar la ficha del centro.
+
+No hay otras secciones (calendario, comunidad, configuración) para mantener el enfoque exclusivo en documentación.
+
+2. Arquitectura funcional mínima
+Frontend
+
+SPA (React o similar) con un único “route” /red-cit.
+
+Grid responsive de tarjetas (4 por fila en desktop, 2 en tablet, 1 en móvil).
+
+Backend y almacenamiento de archivos
+
+Servicio REST o GraphQL muy ligero:
+
+GET /centros → devuelve la lista de 12 centros.
+
+GET /centros/{id}/docs → lista PDFs de ese centro.
+
+POST /centros/{id}/docs → sube PDF y devuelve metadatos.
+
+DELETE /docs/{docId} → (solo admin).
+
+Almacén de PDFs:
+
+Opción rápida: bucket S3/Firebase Storage con enlace firmado.
+
+Guarda metadatos (nombre, fecha, tamaño, url segura) en la base de datos.
+
+Base de datos
+
+Tabla centros con la información fija (nombre, región, etc.).
+
+Tabla documentos con referencia a centro_id, ruta del archivo, y quién lo subió.
+
+3. Experiencia de usuario (UX)
+Pantalla inicial
+
+Barra superior con el logotipo y el título “Documentos CIT”.
+
+Debajo, grid de tarjetas.
+
+Tarjeta de centro
+
+Encabezado: nombre, ubicación y líneas de trabajo (máx. 3 badges).
+
+Cuerpo:
+
+Contador de PDFs (“3 documentos subidos”).
+
+Botón “Ver documentos”.
+
+Pie:
+
+Botón “Subir PDF” o área drag-and-drop (visible sólo para roles autorizados).
+
+Feedback: al subir un archivo, barra de progreso y aviso “Documento añadido”.
+
+Modal o panel lateral “Documentos del centro”
+
+Lista ordenada por fecha (más reciente arriba).
+
+Acciones: descargar / eliminar (según permisos).
+
+Estados vacíos
+
+“Aún no hay documentos” + indicación clara para subir el primero.
+
+4. Diseño visual (CITGEST)
+Color primario: rosa vibrante (hsl 335, 85 %, 52 %).
+
+Tarjetas: fondo con gradiente muy suave (por ejemplo, azul-indigo claro), bordes rounded-xl, sombra media.
+
+Badges y botones: usan el primario con variantes más claras para hover/focus.
+
+Tipografía: Inter para títulos, Roboto para cuerpo.
+
+Hover: la tarjeta se eleva ligeramente y aumenta la sombra.
+
+Subida de archivo: área con borde punteado rosa cuando el usuario arrastra un PDF encima.
+
+5. Flujo de subida de documento
+Usuario pulsa “Subir PDF” en la tarjeta o arrastra el archivo sobre ella.
+
+El frontend realiza una validación rápida (formato, tamaño ≤ 10 MB).
+
+Envía el archivo al backend → el backend genera URL firmada y lo guarda.
+
+Respuesta con metadatos → el frontend actualiza en tiempo real la lista y el contador.
+
+Mensaje “Subido correctamente” y opción de deshacer (10 s) si procede.
+
+6. Seguridad y control de acceso
+Autenticación: token (JWT, Magic Link o SES-auth) antes de mostrar la vista.
+
+Restricciones por rol:
+
+Ver documentos: todos los usuarios válidos.
+
+Subir/eliminar: sólo miembros autorizados de ese CIT o administradores.
+
+Validación de archivo en servidor para asegurarse de que es PDF y de que no excede el tamaño máximo.
+
+URL firmadas de descarga para impedir accesos anónimos.
+
+7. Accesibilidad
+Etiquetas aria-label descriptivas en botones (“Subir PDF para CIT Teruel”).
+
+Colores con contraste AA asegura­do (rosa primario sobre fondos claros).
+
+Navegación por teclado: las tarjetas deben ser foco-ables y permitir Enter para abrir el modal.
+
+Mensajes de estado (subida completada, error) anunciados mediante aria-live.
+
+8. Pruebas imprescindibles
+Tipo	Qué validar
+Unitarias	• Que la lista se refresca tras una subida ficticia.
+• Que los roles ocultan/ muestran el botón de eliminar.
+E2E (Playwright)	• Subir un PDF y confirmar su presencia.
+• Eliminar un PDF como admin y verificar desaparición.
+• Probar en móvil y desktop.
+Carga	• Simular 100 subidas concurrentes para asegurarse de que el bucket responde y la BD mantiene integridad.
+
+9. Despliegue mínimo viable
+Backend en un servicio serverless (Vercel Functions, AWS Lambda) con conexión a la BD y bucket.
+
+Frontend estático desplegado en Vercel/Netlify; env variables apuntan al backend.
+
+Dominio custom y HTTPS forzado.
+
+Monitoreo: alertas básicas (errores 5xx, fallos de subida).
+
+10. Roadmap posterior (opcional)
+Versión 1.1: búsqueda y filtros por palabra clave o fecha dentro de los PDFs.
+
+Versión 1.2: previsualización embebida (pdf.js) sin descarga.
+
+Versión 1.3: notificaciones por correo cuando se suba nuevo documento a tu centro.
+
+Versión 2.0: soporte multilingüe e integración con Single Sign-On institucional.
+
+Conclusión
+Enfoque monofuncional: solo una pestaña RED CIT.
+
+Doce tarjetas como unidades de gestión documental.
+
+Subida y consulta de PDFs es la acción central; todo lo demás se suprime para evitar distracciones.
+
+Sigues la estética CITGEST (colores, gradientes, bordes, tipografía) para coherencia visual.
+
+Seguridad y experiencia de usuario claras desde el primer día.
+
+Con este plan detallado, tu equipo puede avanzar sin ambigüedades hacia un MVP robusto y fácil de mantener.
