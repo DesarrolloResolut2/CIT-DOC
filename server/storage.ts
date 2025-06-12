@@ -171,12 +171,17 @@ export class MemStorage implements IStorage {
 
 // Implementación con base de datos PostgreSQL usando Drizzle
 export class DatabaseStorage implements IStorage {
+  private hasInitialized = false;
   
   // Inicializar los datos de centros en la base de datos si no existen
   async initializeCentros() {
+    // Solo inicializar una vez por sesión del servidor
+    if (this.hasInitialized) return;
+    
     const existingCentros = await db.select().from(centros);
     
     if (existingCentros.length === 0) {
+      this.hasInitialized = true;
       const centrosData: InsertCentro[] = [
         {
           id: "madrid",
@@ -265,6 +270,9 @@ export class DatabaseStorage implements IStorage {
       ];
 
       await db.insert(centros).values(centrosData);
+    } else {
+      // Marcar como inicializado si ya existen centros
+      this.hasInitialized = true;
     }
   }
 
