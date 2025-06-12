@@ -19,8 +19,16 @@ export function formatFileSize(bytes: number): string {
 /**
  * Formatea una fecha a formato legible en español
  */
-export function formatDate(date: string | Date): string {
+export function formatDate(date: string | Date | undefined): string {
+  if (!date) return "Fecha no disponible";
+  
   const dateObj = typeof date === "string" ? new Date(date) : date;
+  
+  // Verificar si la fecha es válida
+  if (isNaN(dateObj.getTime())) {
+    return "Fecha inválida";
+  }
+  
   return dateObj.toLocaleDateString("es-ES", {
     day: "2-digit",
     month: "2-digit",

@@ -1,0 +1,31 @@
+utils.ts:24 Uncaught TypeError: Cannot read properties of undefined (reading 'toLocaleDateString')
+    at formatDate (utils.ts:24:18)
+    at documents-modal.tsx:312:75
+    at Array.map (<anonymous>)
+    at DocumentsModal (documents-modal.tsx:298:28)
+
+utils.ts:24 Uncaught TypeError: Cannot read properties of undefined (reading 'toLocaleDateString')
+    at formatDate (utils.ts:24:18)
+    at documents-modal.tsx:312:75
+    at Array.map (<anonymous>)
+    at DocumentsModal (documents-modal.tsx:298:28)
+documents-modal.tsx:70 The above error occurred in the <DocumentsModal> component:
+
+    at DocumentsModal (https://92614b6f-6528-4ebf-bfec-733500fdfb49-00-awvopn6ice2u.janeway.replit.dev/src/components/documents-modal.tsx:27:42)
+    at div
+    at RedCit (https://92614b6f-6528-4ebf-bfec-733500fdfb49-00-awvopn6ice2u.janeway.replit.dev/src/pages/red-cit.tsx:25:47)
+    at Route (https://92614b6f-6528-4ebf-bfec-733500fdfb49-00-awvopn6ice2u.janeway.replit…/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=a76fbf4b:323:16)
+    at Switch (https://92614b6f-6528-4ebf-bfec-733500fdfb49-00-awvopn6ice2u.janeway.replit…/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=a76fbf4b:379:17)
+    at Router
+    at Provider (https://92614b6f-6528-4ebf-bfec-733500fdfb49-00-awvopn6ice2u.janeway.replit…unner/workspace/node_modules/.vite/deps/chunk-IO7CZYUM.js?v=a76fbf4b:44:15)
+    at TooltipProvider (https://92614b6f-6528-4ebf-bfec-733500fdfb49-00-awvopn6ice2u.janeway.replit…space/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=a76fbf4b:2244:5)
+    at QueryClientProvider (https://92614b6f-6528-4ebf-bfec-733500fdfb49-00-awvopn6ice2u.janeway.replit…rkspace/node_modules/.vite/deps/@tanstack_react-query.js?v=a76fbf4b:2805:3)
+    at App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+chunk-WERSD76P.js?v=a76fbf4b:9129 Uncaught TypeError: Cannot read properties of undefined (reading 'toLocaleDateString')
+    at formatDate (utils.ts:24:18)
+    at documents-modal.tsx:312:75
+    at Array.map (<anonymous>)
+    at DocumentsModal (documents-modal.tsx:298:28)

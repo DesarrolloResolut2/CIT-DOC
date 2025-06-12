@@ -286,7 +286,8 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(documentos)
       .where(eq(documentos.centroId, centroId))
-      .orderBy(documentos.fechaSubida);
+      .orderBy(documentos.fechaSubida)
+      .then(docs => docs.reverse()); // Mostrar más recientes primero
   }
 
   async createDocumento(insertDocumento: InsertDocumento): Promise<Documento> {
