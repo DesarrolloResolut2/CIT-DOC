@@ -65,9 +65,8 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
       }
     },
     onSuccess: () => {
-      // Invalidar caché para actualizar la lista
+      // Invalidar solo la consulta específica del centro
       queryClient.invalidateQueries({ queryKey: ["/api/centros", centro.id, "documentos"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/centros"] });
       toast({
         title: "Documento subido",
         description: "El documento se ha subido correctamente.",
@@ -93,7 +92,6 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/centros", centro.id, "documentos"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/centros"] });
       toast({
         title: "Documento eliminado",
         description: "El documento se ha eliminado correctamente.",
