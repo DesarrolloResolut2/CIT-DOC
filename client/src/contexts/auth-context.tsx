@@ -9,7 +9,7 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 // Contraseña fija para el sistema
-const ADMIN_PASSWORD = "admin123";
+const ADMIN_PASSWORD = "NodocitmitecociudenOT25";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
