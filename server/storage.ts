@@ -308,9 +308,26 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(centros);
   }
 
+  async getCentrosVisibles(): Promise<Centro[]> {
+    await this.initializeCentros();
+    return await db.select().from(centros).where(eq(centros.visible, true));
+  }
+
   async getCentro(id: string): Promise<Centro | undefined> {
     const [centro] = await db.select().from(centros).where(eq(centros.id, id));
     return centro || undefined;
+  }
+
+  async toggleCentroVisibility(id: string): Promise<boolean> {
+    const centro = await this.getCentro(id);
+    if (!centro) return false;
+    
+    const result = await db
+      .update(centros)
+      .set({ visible: !centro.visible })
+      .where(eq(centros.id, id));
+    
+    return result.rowCount ? result.rowCount > 0 : false;
   }
 
   async createCentro(insertCentro: InsertCentro): Promise<Centro> {

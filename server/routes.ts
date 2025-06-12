@@ -42,13 +42,42 @@ const upload = multer({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Ruta para obtener todos los centros CIT
+  // Ruta para obtener solo centros visibles (para vista pública) - debe ir antes de la ruta dinámica
+  app.get("/api/centros/visibles", async (req, res) => {
+    try {
+      const centros = await storage.getCentrosVisibles();
+      res.json(centros);
+    } catch (error) {
+      console.error("Error al obtener centros visibles:", error);
+      res.status(500).json({ error: "Error interno del servidor" });
+    }
+  });
+
+  // Ruta para obtener todos los centros CIT (incluyendo ocultos - solo para admin)
   app.get("/api/centros", async (req, res) => {
     try {
       const centros = await storage.getCentros();
       res.json(centros);
     } catch (error) {
-      res.status(500).json({ message: "Error al obtener centros" });
+      console.error("Error al obtener centros:", error);
+      res.status(500).json({ error: "Error interno del servidor" });
+    }
+  });
+
+  // Ruta para alternar visibilidad de un centro - debe ir antes de la ruta dinámica
+  app.patch("/api/centros/:id/visibility", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const success = await storage.toggleCentroVisibility(id);
+      
+      if (!success) {
+        return res.status(404).json({ error: "Centro no encontrado" });
+      }
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error al cambiar visibilidad:", error);
+      res.status(500).json({ error: "Error interno del servidor" });
     }
   });
 

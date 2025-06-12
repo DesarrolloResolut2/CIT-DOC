@@ -1,6 +1,6 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
-import { FileText, Building, Plus, Trash2 } from "lucide-react";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
+import { useState, useMemo } from "react";
+import { FileText, Building, Plus, Search, Eye, EyeOff } from "lucide-react";
 import redCitLogo from "@assets/REDCIT_H_POS_COMP_RGB_versión digital (2) (2)_1749727144420.png";
 import CentroCard from "@/components/centro-card";
 import DocumentsModal from "@/components/documents-modal";
@@ -8,6 +8,10 @@ import CreateCentroModal from "@/components/create-centro-modal";
 import AuthButton from "@/components/auth-button";
 import { useAuth } from "@/contexts/auth-context";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import type { Centro } from "@shared/schema";
 
 /**
@@ -21,16 +25,69 @@ export default function RedCit() {
   // Estado para el modal de crear centro
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   
+  // Estado para la búsqueda
+  const [searchTerm, setSearchTerm] = useState("");
+  
   // Contexto de autenticación
   const { isAuthenticated } = useAuth();
   
   // Hook para acceder al query client
   const queryClient = useQueryClient();
+  
+  // Hook para notificaciones
+  const { toast } = useToast();
 
-  // Consulta para obtener todos los centros CIT
+  // Consulta para obtener centros - solo visibles si no es admin, todos si es admin
   const { data: centros = [], isLoading } = useQuery<Centro[]>({
-    queryKey: ["/api/centros"],
+    queryKey: isAuthenticated ? ["/api/centros"] : ["/api/centros/visibles"],
   });
+
+  // Filtrar centros por búsqueda de ID
+  const filteredCentros = useMemo(() => {
+    if (!searchTerm.trim()) return centros;
+    
+    return centros.filter(centro => 
+      centro.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      centro.nombre.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [centros, searchTerm]);
+
+  // Mutación para alternar visibilidad de centros
+  const toggleVisibilityMutation = useMutation({
+    mutationFn: async (centroId: string) => {
+      const response = await fetch(`/api/centros/${centroId}/visibility`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      
+      if (!response.ok) {
+        throw new Error("Error al cambiar visibilidad");
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/centros"] });
+      toast({
+        title: "Visibilidad actualizada",
+        description: "La visibilidad del centro ha sido cambiada.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "No se pudo cambiar la visibilidad del centro.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Función para manejar cambio de visibilidad
+  const handleToggleVisibility = (centroId: string) => {
+    toggleVisibilityMutation.mutate(centroId);
+  };
 
   // Contar documentos totales - simplificado para evitar problemas de cache
   const totalDocs = 0;
@@ -95,7 +152,7 @@ export default function RedCit() {
               <div className="mt-4 flex items-center space-x-6 text-sm text-gray-500">
                 <span className="flex items-center">
                   <Building className="h-4 w-4 mr-2" />
-                  {centros.length} Centro{centros.length !== 1 ? 's' : ''}
+                  {filteredCentros.length} de {centros.length} Centro{centros.length !== 1 ? 's' : ''}
                 </span>
                 <span className="flex items-center">
                   <FileText className="h-4 w-4 mr-2" />
@@ -121,16 +178,78 @@ export default function RedCit() {
           </div>
         </div>
 
-        {/* Grid de Tarjetas de Centros */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {centros.map((centro) => (
-            <CentroCard
-              key={centro.id}
-              centro={centro}
-              onViewDocuments={() => setSelectedCentro(centro)}
+        {/* Barra de búsqueda */}
+        <div className="mb-6">
+          <div className="relative max-w-md">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+            <Input
+              type="text"
+              placeholder="Buscar por ID o nombre del centro..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-10 pr-4 py-2 w-full"
             />
-          ))}
+          </div>
+          {searchTerm && (
+            <p className="mt-2 text-sm text-gray-500">
+              Mostrando {filteredCentros.length} resultado{filteredCentros.length !== 1 ? 's' : ''} para "{searchTerm}"
+            </p>
+          )}
         </div>
+
+        {/* Área de scroll con grid de tarjetas */}
+        <ScrollArea className="h-[70vh] w-full rounded-md border p-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {filteredCentros.map((centro) => (
+              <div key={centro.id} className="relative group">
+                <CentroCard
+                  centro={centro}
+                  onViewDocuments={() => setSelectedCentro(centro)}
+                />
+                
+                {/* Controles de administrador - solo visible para usuarios autenticados */}
+                {isAuthenticated && (
+                  <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-8 w-8 p-0"
+                      onClick={() => handleToggleVisibility(centro.id)}
+                      disabled={toggleVisibilityMutation.isPending}
+                    >
+                      {centro.visible ? (
+                        <Eye className="h-4 w-4" />
+                      ) : (
+                        <EyeOff className="h-4 w-4" />
+                      )}
+                    </Button>
+                  </div>
+                )}
+                
+                {/* Indicador de visibilidad para administradores */}
+                {isAuthenticated && !centro.visible && (
+                  <div className="absolute top-2 left-2 bg-gray-500 text-white text-xs px-2 py-1 rounded">
+                    Oculto
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Mensaje cuando no hay resultados */}
+          {filteredCentros.length === 0 && (
+            <div className="flex flex-col items-center justify-center h-64 text-gray-500">
+              <Building className="h-12 w-12 mb-4" />
+              <p className="text-lg font-medium">No se encontraron centros</p>
+              <p className="text-sm">
+                {searchTerm 
+                  ? `No hay centros que coincidan con "${searchTerm}"`
+                  : "No hay centros disponibles"
+                }
+              </p>
+            </div>
+          )}
+        </ScrollArea>
       </main>
 
       {/* Modal de Documentos */}
