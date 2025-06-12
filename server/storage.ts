@@ -1,6 +1,7 @@
 import { centros, documentos, type Centro, type InsertCentro, type Documento, type InsertDocumento } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
+import fs from "fs";
 
 // Interfaz de almacenamiento que define las operaciones CRUD necesarias
 export interface IStorage {
@@ -346,27 +347,12 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getDocumentosByCentro(centroId: string): Promise<Documento[]> {
-    const docs = await db
+    return await db
       .select()
       .from(documentos)
       .where(eq(documentos.centroId, centroId))
       .orderBy(documentos.fechaSubida)
       .then(docs => docs.reverse()); // Mostrar más recientes primero
-    
-    // Limpiar documentos huérfanos (archivos que no existen físicamente)
-    const validDocs = [];
-    for (const doc of docs) {
-      const fs = require('fs');
-      if (fs.existsSync(doc.rutaArchivo)) {
-        validDocs.push(doc);
-      } else {
-        // Eliminar documento huérfano
-        console.log(`Eliminando documento huérfano: ${doc.nombre} (ID: ${doc.id})`);
-        await this.deleteDocumento(doc.id);
-      }
-    }
-    
-    return validDocs;
   }
 
   async createDocumento(insertDocumento: InsertDocumento): Promise<Documento> {
