@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { FileText, Building, Plus, Trash2 } from "lucide-react";
 import redCitLogo from "@assets/REDCIT_H_POS_COMP_RGB_versión digital (2) (2)_1749727144420.png";
@@ -23,14 +23,17 @@ export default function RedCit() {
   
   // Contexto de autenticación
   const { isAuthenticated } = useAuth();
+  
+  // Hook para acceder al query client
+  const queryClient = useQueryClient();
 
   // Consulta para obtener todos los centros CIT
   const { data: centros = [], isLoading } = useQuery<Centro[]>({
     queryKey: ["/api/centros"],
   });
 
-  // Contar documentos totales sin consultas problemáticas
-  const totalDocs = 0; // Placeholder simple
+  // Contar documentos totales - simplificado para evitar problemas de cache
+  const totalDocs = 0;
 
   if (isLoading) {
     return (
@@ -92,7 +95,7 @@ export default function RedCit() {
               <div className="mt-4 flex items-center space-x-6 text-sm text-gray-500">
                 <span className="flex items-center">
                   <Building className="h-4 w-4 mr-2" />
-                  12 Centros
+                  {centros.length} Centro{centros.length !== 1 ? 's' : ''}
                 </span>
                 <span className="flex items-center">
                   <FileText className="h-4 w-4 mr-2" />
