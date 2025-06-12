@@ -1,12 +1,13 @@
 import { useState, useRef, useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { X, Building, CloudUpload, FileText, Download, Trash2, AlertTriangle } from "lucide-react";
+import { X, Building, CloudUpload, FileText, Download, Trash2, AlertTriangle, Lock } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
 import { formatFileSize, formatDate } from "@/lib/utils";
 import { apiRequest } from "@/lib/queryClient";
+import { useAuth } from "@/contexts/auth-context";
 import type { Centro, Documento } from "@shared/schema";
 
 interface DocumentsModalProps {
@@ -28,6 +29,7 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
   const [isDragActive, setIsDragActive] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
+  const { isAuthenticated } = useAuth();
 
   // Consulta para obtener documentos del centro
   const { data: documentos = [], isLoading } = useQuery<Documento[]>({
@@ -145,6 +147,16 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
 
   // Validar y subir archivo
   const handleFileUpload = (file: File) => {
+    // Verificar autenticación
+    if (!isAuthenticated) {
+      toast({
+        title: "Acceso restringido",
+        description: "Necesitas iniciar sesión como administrador para subir documentos.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     // Validar que sea PDF
     if (file.type !== "application/pdf") {
       toast({
@@ -180,6 +192,16 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
 
   // Eliminar documento
   const handleDelete = (documento: Documento) => {
+    // Verificar autenticación
+    if (!isAuthenticated) {
+      toast({
+        title: "Acceso restringido",
+        description: "Necesitas iniciar sesión como administrador para eliminar documentos.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     if (window.confirm(`¿Estás seguro de que quieres eliminar "${documento.nombre}"?`)) {
       deleteMutation.mutate(documento.id);
     }
@@ -209,45 +231,66 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
               Subir Documento
             </h4>
             
-            {/* Zona de drag & drop */}
-            <div
-              className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors cursor-pointer ${
-                isDragActive
-                  ? "border-blue-500 bg-blue-50"
-                  : "border-blue-300 bg-blue-25 hover:bg-blue-50"
-              }`}
-              onDragEnter={handleDragEnter}
-              onDragLeave={handleDragLeave}
-              onDragOver={handleDragOver}
-              onDrop={handleDrop}
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <div className="space-y-4">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto">
-                  <CloudUpload className="h-8 w-8 text-blue-600" />
+            {isAuthenticated ? (
+              /* Zona de drag & drop - solo para usuarios autenticados */
+              <div
+                className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${
+                  isUploading 
+                    ? "cursor-not-allowed opacity-50 border-gray-200 bg-gray-50"
+                    : isDragActive
+                      ? "cursor-pointer border-blue-500 bg-blue-50"
+                      : "cursor-pointer border-blue-300 bg-blue-25 hover:bg-blue-50"
+                }`}
+                onDragEnter={!isUploading ? handleDragEnter : undefined}
+                onDragLeave={!isUploading ? handleDragLeave : undefined}
+                onDragOver={!isUploading ? handleDragOver : undefined}
+                onDrop={!isUploading ? handleDrop : undefined}
+                onClick={!isUploading ? () => fileInputRef.current?.click() : undefined}
+              >
+                <div className="space-y-4">
+                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto">
+                    <CloudUpload className="h-8 w-8 text-blue-600" />
+                  </div>
+                  <div>
+                    <p className="text-lg font-medium text-gray-900">
+                      Arrastra tu archivo PDF aquí
+                    </p>
+                    <p className="text-sm text-gray-600 mt-1">
+                      o haz clic para seleccionar archivo
+                    </p>
+                  </div>
+                  <div className="text-xs text-gray-500">
+                    <p>Formatos soportados: PDF</p>
+                    <p>Tamaño máximo: 10MB</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-lg font-medium text-gray-900">
-                    Arrastra tu archivo PDF aquí
-                  </p>
-                  <p className="text-sm text-gray-600 mt-1">
-                    o haz clic para seleccionar archivo
-                  </p>
-                </div>
-                <div className="text-xs text-gray-500">
-                  <p>Formatos soportados: PDF</p>
-                  <p>Tamaño máximo: 10MB</p>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  className="hidden"
+                  accept=".pdf"
+                  onChange={handleFileSelect}
+                  disabled={isUploading}
+                />
+              </div>
+            ) : (
+              /* Vista bloqueada para usuarios no autenticados */
+              <div className="border-2 border-dashed rounded-xl p-8 text-center bg-gray-50 border-gray-200">
+                <div className="space-y-4">
+                  <div className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto">
+                    <Lock className="h-8 w-8 text-gray-400" />
+                  </div>
+                  <div>
+                    <p className="text-lg font-medium text-gray-500">
+                      Función restringida
+                    </p>
+                    <p className="text-sm text-gray-400 mt-1">
+                      Inicia sesión como administrador para subir documentos
+                    </p>
+                  </div>
                 </div>
               </div>
-              <input
-                ref={fileInputRef}
-                type="file"
-                className="hidden"
-                accept=".pdf"
-                onChange={handleFileSelect}
-                disabled={isUploading}
-              />
-            </div>
+            )}
             
             {/* Indicador de progreso de subida */}
             {isUploading && (
@@ -321,16 +364,19 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
                       >
                         <Download className="h-4 w-4" />
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleDelete(documento)}
-                        className="text-gray-400 hover:text-red-600"
-                        title="Eliminar documento"
-                        disabled={deleteMutation.isPending}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                      {/* Botón de eliminar - solo para usuarios autenticados */}
+                      {isAuthenticated && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleDelete(documento)}
+                          className="text-gray-400 hover:text-red-600"
+                          title="Eliminar documento"
+                          disabled={deleteMutation.isPending}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      )}
                     </div>
                   </div>
                 ))

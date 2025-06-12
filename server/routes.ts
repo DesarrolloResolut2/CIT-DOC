@@ -2,7 +2,7 @@ import type { Express } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertDocumentoSchema } from "@shared/schema";
+import { insertDocumentoSchema, insertCentroSchema } from "@shared/schema";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
