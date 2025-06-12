@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, timestamp, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -9,6 +9,7 @@ export const centros = pgTable("centros", {
   ubicacion: text("ubicacion").notNull(),
   region: text("region").notNull(),
   lineasTrabajo: text("lineas_trabajo").array().notNull(), // Array de strings con las líneas de trabajo
+  visible: boolean("visible").default(true).notNull(), // Campo para controlar visibilidad
 });
 
 // Tabla de documentos PDF

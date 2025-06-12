@@ -6,9 +6,11 @@ import { eq } from "drizzle-orm";
 export interface IStorage {
   // Operaciones de centros
   getCentros(): Promise<Centro[]>;
+  getCentrosVisibles(): Promise<Centro[]>;
   getCentro(id: string): Promise<Centro | undefined>;
   createCentro(centro: InsertCentro): Promise<Centro>;
   deleteCentro(id: string): Promise<boolean>;
+  toggleCentroVisibility(id: string): Promise<boolean>;
   
   // Operaciones de documentos
   getDocumentosByCentro(centroId: string): Promise<Documento[]>;
@@ -39,84 +41,96 @@ export class MemStorage implements IStorage {
         nombre: "CIT Madrid",
         ubicacion: "Madrid",
         region: "Comunidad de Madrid",
-        lineasTrabajo: ["Innovación", "Tecnología", "I+D+i"]
+        lineasTrabajo: ["Innovación", "Tecnología", "I+D+i"],
+        visible: true
       },
       {
         id: "barcelona",
         nombre: "CIT Barcelona",
         ubicacion: "Barcelona",
         region: "Cataluña",
-        lineasTrabajo: ["Biotecnología", "Salud", "Farmacia"]
+        lineasTrabajo: ["Biotecnología", "Salud", "Farmacia"],
+        visible: true
       },
       {
         id: "valencia",
         nombre: "CIT Valencia",
         ubicacion: "Valencia",
         region: "Comunidad Valenciana",
-        lineasTrabajo: ["Agroalimentario", "Sostenibilidad", "Medio Ambiente"]
+        lineasTrabajo: ["Agroalimentario", "Sostenibilidad", "Medio Ambiente"],
+        visible: true
       },
       {
         id: "sevilla",
         nombre: "CIT Sevilla",
         ubicacion: "Sevilla",
         region: "Andalucía",
-        lineasTrabajo: ["Energías Renovables", "Solar", "Eficiencia"]
+        lineasTrabajo: ["Energías Renovables", "Solar", "Eficiencia"],
+        visible: true
       },
       {
         id: "bilbao",
         nombre: "CIT Bilbao",
         ubicacion: "Bilbao",
         region: "País Vasco",
-        lineasTrabajo: ["Industrial", "Manufactura", "Metalurgia"]
+        lineasTrabajo: ["Industrial", "Manufactura", "Metalurgia"],
+        visible: true
       },
       {
         id: "zaragoza",
         nombre: "CIT Zaragoza",
         ubicacion: "Zaragoza",
         region: "Aragón",
-        lineasTrabajo: ["Logística", "Transporte", "Movilidad"]
+        lineasTrabajo: ["Logística", "Transporte", "Movilidad"],
+        visible: true
       },
       {
         id: "vigo",
         nombre: "CIT Vigo",
         ubicacion: "Vigo",
         region: "Galicia",
-        lineasTrabajo: ["Marino", "Pesca", "Acuicultura"]
+        lineasTrabajo: ["Marino", "Pesca", "Acuicultura"],
+        visible: true
       },
       {
         id: "palma",
         nombre: "CIT Palma",
         ubicacion: "Palma",
         region: "Islas Baleares",
-        lineasTrabajo: ["Turismo", "Hospitalidad", "Servicios"]
+        lineasTrabajo: ["Turismo", "Hospitalidad", "Servicios"],
+        visible: true
       },
       {
         id: "laspalmas",
         nombre: "CIT Las Palmas",
         ubicacion: "Las Palmas",
         region: "Canarias",
-        lineasTrabajo: ["Eólica", "Insular", "Sostenible"]
+        lineasTrabajo: ["Eólica", "Insular", "Sostenible"],
+        visible: true
       },
       {
         id: "murcia",
         nombre: "CIT Murcia",
         ubicacion: "Murcia",
         region: "Región de Murcia",
-        lineasTrabajo: ["Agricultura", "Alimentaria", "Conservación"]
+        lineasTrabajo: ["Agricultura", "Alimentaria", "Conservación"],
+        visible: true
       },
       {
         id: "santander",
         nombre: "CIT Santander",
         ubicacion: "Santander",
         region: "Cantabria",
-        lineasTrabajo: ["Náutica", "Ingeniería", "Coastal"]
+        lineasTrabajo: ["Náutica", "Ingeniería", "Coastal"],
+        visible: true
       },
       {
         id: "teruel",
         nombre: "CIT Teruel",
         ubicacion: "Teruel",
         region: "Aragón",
-        lineasTrabajo: ["Rural", "Desarrollo", "Territorial"]
+        lineasTrabajo: ["Rural", "Desarrollo", "Territorial"],
+        visible: true
       }
     ];
 
@@ -129,12 +143,25 @@ export class MemStorage implements IStorage {
     return Array.from(this.centros.values());
   }
 
+  async getCentrosVisibles(): Promise<Centro[]> {
+    return Array.from(this.centros.values()).filter(centro => centro.visible);
+  }
+
   async getCentro(id: string): Promise<Centro | undefined> {
     return this.centros.get(id);
   }
 
+  async toggleCentroVisibility(id: string): Promise<boolean> {
+    const centro = this.centros.get(id);
+    if (!centro) return false;
+    
+    centro.visible = !centro.visible;
+    this.centros.set(id, centro);
+    return true;
+  }
+
   async createCentro(insertCentro: InsertCentro): Promise<Centro> {
-    const centro: Centro = { ...insertCentro };
+    const centro: Centro = { ...insertCentro, visible: insertCentro.visible ?? true };
     this.centros.set(centro.id, centro);
     return centro;
   }
