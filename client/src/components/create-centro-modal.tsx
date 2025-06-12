@@ -29,8 +29,8 @@ export default function CreateCentroModal({ isOpen, onClose }: CreateCentroModal
 
   const createMutation = useMutation({
     mutationFn: async (data: InsertCentro) => {
-      const response = await apiRequest("/api/centros", "POST", data);
-      return response;
+      const response = await apiRequest("POST", "/api/centros", data);
+      return response.json();
     },
     onSuccess: () => {
       toast({

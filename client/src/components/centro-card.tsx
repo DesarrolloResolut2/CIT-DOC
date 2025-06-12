@@ -17,10 +17,42 @@ interface CentroCardProps {
  * Muestra información básica del centro y contador de documentos
  */
 export default function CentroCard({ centro, onViewDocuments }: CentroCardProps) {
+  const { isAuthenticated } = useAuth();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
   // Consulta para obtener documentos del centro (solo para el contador)
   const { data: documentos = [] } = useQuery<Documento[]>({
     queryKey: [`/api/centros/${centro.id}/documentos`],
   });
+
+  // Mutación para eliminar centro
+  const deleteMutation = useMutation({
+    mutationFn: async (centroId: string) => {
+      const response = await apiRequest("DELETE", `/api/centros/${centroId}`);
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Centro eliminado",
+        description: `El centro ${centro.nombre} ha sido eliminado correctamente.`,
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/centros"] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error al eliminar centro",
+        description: error.message || "Ha ocurrido un error al eliminar el centro.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleDelete = () => {
+    if (window.confirm(`¿Estás seguro de que quieres eliminar el centro "${centro.nombre}"? Esta acción eliminará también todos sus documentos y no se puede deshacer.`)) {
+      deleteMutation.mutate(centro.id);
+    }
+  };
 
   const documentCount = documentos.length;
 
@@ -61,14 +93,30 @@ export default function CentroCard({ centro, onViewDocuments }: CentroCardProps)
           </div>
         </div>
         
-        {/* Botón Ver documentos - siempre en la parte inferior */}
-        <Button
-          onClick={onViewDocuments}
-          className="w-full cit-primary hover:cit-primary-dark text-white font-medium transition-colors duration-200"
-        >
-          <FolderOpen className="h-4 w-4 mr-2" />
-          Ver documentos
-        </Button>
+        {/* Botones de acción */}
+        <div className="space-y-2">
+          <Button
+            onClick={onViewDocuments}
+            className="w-full cit-primary hover:cit-primary-dark text-white font-medium transition-colors duration-200"
+          >
+            <FolderOpen className="h-4 w-4 mr-2" />
+            Ver documentos
+          </Button>
+          
+          {/* Botón eliminar - solo para usuarios autenticados */}
+          {isAuthenticated && (
+            <Button
+              onClick={handleDelete}
+              disabled={deleteMutation.isPending}
+              variant="outline"
+              size="sm"
+              className="w-full text-red-600 border-red-200 hover:bg-red-50 hover:border-red-300"
+            >
+              <Trash2 className="h-4 w-4 mr-2" />
+              {deleteMutation.isPending ? "Eliminando..." : "Eliminar centro"}
+            </Button>
+          )}
+        </div>
       </div>
     </div>
   );

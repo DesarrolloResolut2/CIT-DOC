@@ -3,6 +3,7 @@ import { useState } from "react";
 import { FileText, Building, Plus, Trash2 } from "lucide-react";
 import CentroCard from "@/components/centro-card";
 import DocumentsModal from "@/components/documents-modal";
+import CreateCentroModal from "@/components/create-centro-modal";
 import AuthButton from "@/components/auth-button";
 import { useAuth } from "@/contexts/auth-context";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,9 @@ import type { Centro } from "@shared/schema";
 export default function RedCit() {
   // Estado para el modal de documentos
   const [selectedCentro, setSelectedCentro] = useState<Centro | null>(null);
+  
+  // Estado para el modal de crear centro
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   
   // Contexto de autenticación
   const { isAuthenticated } = useAuth();
@@ -101,7 +105,7 @@ export default function RedCit() {
                   variant="outline"
                   size="sm"
                   className="flex items-center gap-2"
-                  onClick={() => {/* TODO: Implementar creación de centro */}}
+                  onClick={() => setIsCreateModalOpen(true)}
                 >
                   <Plus className="h-4 w-4" />
                   Nuevo Centro
@@ -131,6 +135,12 @@ export default function RedCit() {
           onClose={() => setSelectedCentro(null)}
         />
       )}
+
+      {/* Modal de Crear Centro */}
+      <CreateCentroModal
+        isOpen={isCreateModalOpen}
+        onClose={() => setIsCreateModalOpen(false)}
+      />
     </div>
   );
 }
