@@ -1,4 +1,6 @@
 import { centros, documentos, type Centro, type InsertCentro, type Documento, type InsertDocumento } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 // Interfaz de almacenamiento que define las operaciones CRUD necesarias
 export interface IStorage {
@@ -162,4 +164,150 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+// Implementación con base de datos PostgreSQL usando Drizzle
+export class DatabaseStorage implements IStorage {
+  
+  // Inicializar los datos de centros en la base de datos si no existen
+  async initializeCentros() {
+    const existingCentros = await db.select().from(centros);
+    
+    if (existingCentros.length === 0) {
+      const centrosData: InsertCentro[] = [
+        {
+          id: "madrid",
+          nombre: "CIT Madrid",
+          ubicacion: "Madrid",
+          region: "Comunidad de Madrid",
+          lineasTrabajo: ["Innovación", "Tecnología", "I+D+i"]
+        },
+        {
+          id: "barcelona",
+          nombre: "CIT Barcelona",
+          ubicacion: "Barcelona",
+          region: "Cataluña",
+          lineasTrabajo: ["Biotecnología", "Salud", "Farmacia"]
+        },
+        {
+          id: "valencia",
+          nombre: "CIT Valencia",
+          ubicacion: "Valencia",
+          region: "Comunidad Valenciana",
+          lineasTrabajo: ["Agroalimentario", "Sostenibilidad", "Medio Ambiente"]
+        },
+        {
+          id: "sevilla",
+          nombre: "CIT Sevilla",
+          ubicacion: "Sevilla",
+          region: "Andalucía",
+          lineasTrabajo: ["Energías Renovables", "Solar", "Eficiencia"]
+        },
+        {
+          id: "bilbao",
+          nombre: "CIT Bilbao",
+          ubicacion: "Bilbao",
+          region: "País Vasco",
+          lineasTrabajo: ["Industrial", "Manufactura", "Metalurgia"]
+        },
+        {
+          id: "zaragoza",
+          nombre: "CIT Zaragoza",
+          ubicacion: "Zaragoza",
+          region: "Aragón",
+          lineasTrabajo: ["Logística", "Transporte", "Movilidad"]
+        },
+        {
+          id: "vigo",
+          nombre: "CIT Vigo",
+          ubicacion: "Vigo",
+          region: "Galicia",
+          lineasTrabajo: ["Marino", "Pesca", "Acuicultura"]
+        },
+        {
+          id: "palma",
+          nombre: "CIT Palma",
+          ubicacion: "Palma",
+          region: "Islas Baleares",
+          lineasTrabajo: ["Turismo", "Hospitalidad", "Servicios"]
+        },
+        {
+          id: "laspalmas",
+          nombre: "CIT Las Palmas",
+          ubicacion: "Las Palmas",
+          region: "Canarias",
+          lineasTrabajo: ["Eólica", "Insular", "Sostenible"]
+        },
+        {
+          id: "murcia",
+          nombre: "CIT Murcia",
+          ubicacion: "Murcia",
+          region: "Región de Murcia",
+          lineasTrabajo: ["Agricultura", "Alimentaria", "Conservación"]
+        },
+        {
+          id: "santander",
+          nombre: "CIT Santander",
+          ubicacion: "Santander",
+          region: "Cantabria",
+          lineasTrabajo: ["Náutica", "Ingeniería", "Coastal"]
+        },
+        {
+          id: "teruel",
+          nombre: "CIT Teruel",
+          ubicacion: "Teruel",
+          region: "Aragón",
+          lineasTrabajo: ["Rural", "Desarrollo", "Territorial"]
+        }
+      ];
+
+      await db.insert(centros).values(centrosData);
+    }
+  }
+
+  async getCentros(): Promise<Centro[]> {
+    await this.initializeCentros();
+    return await db.select().from(centros);
+  }
+
+  async getCentro(id: string): Promise<Centro | undefined> {
+    const [centro] = await db.select().from(centros).where(eq(centros.id, id));
+    return centro || undefined;
+  }
+
+  async createCentro(insertCentro: InsertCentro): Promise<Centro> {
+    const [centro] = await db
+      .insert(centros)
+      .values(insertCentro)
+      .returning();
+    return centro;
+  }
+
+  async getDocumentosByCentro(centroId: string): Promise<Documento[]> {
+    return await db
+      .select()
+      .from(documentos)
+      .where(eq(documentos.centroId, centroId))
+      .orderBy(documentos.fechaSubida);
+  }
+
+  async createDocumento(insertDocumento: InsertDocumento): Promise<Documento> {
+    const [documento] = await db
+      .insert(documentos)
+      .values(insertDocumento)
+      .returning();
+    return documento;
+  }
+
+  async deleteDocumento(id: number): Promise<boolean> {
+    const result = await db
+      .delete(documentos)
+      .where(eq(documentos.id, id));
+    return result.rowCount ? result.rowCount > 0 : false;
+  }
+
+  async getDocumento(id: number): Promise<Documento | undefined> {
+    const [documento] = await db.select().from(documentos).where(eq(documentos.id, id));
+    return documento || undefined;
+  }
+}
+
+export const storage = new DatabaseStorage();
