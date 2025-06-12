@@ -35,6 +35,9 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
     enabled: isOpen,
   });
 
+  // Debug temporal - ver qué datos llegan
+  console.log("Documentos recibidos:", documentos);
+
   // Mutación para subir documento
   const uploadMutation = useMutation({
     mutationFn: async (file: File) => {
