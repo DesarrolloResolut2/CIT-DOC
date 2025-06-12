@@ -166,6 +166,62 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Ruta para crear un nuevo centro
+  app.post("/api/centros", async (req, res) => {
+    try {
+      const resultado = insertCentroSchema.safeParse(req.body);
+      if (!resultado.success) {
+        return res.status(400).json({ 
+          message: "Datos de centro inválidos", 
+          errors: resultado.error.errors 
+        });
+      }
+
+      // Verificar que no existe ya un centro con ese ID
+      const existingCentro = await storage.getCentro(resultado.data.id);
+      if (existingCentro) {
+        return res.status(409).json({ message: "Ya existe un centro con ese ID" });
+      }
+
+      const centro = await storage.createCentro(resultado.data);
+      res.status(201).json(centro);
+    } catch (error) {
+      res.status(500).json({ message: "Error al crear centro" });
+    }
+  });
+
+  // Ruta para eliminar un centro
+  app.delete("/api/centros/:id", async (req, res) => {
+    try {
+      // Verificar que el centro existe
+      const centro = await storage.getCentro(req.params.id);
+      if (!centro) {
+        return res.status(404).json({ message: "Centro no encontrado" });
+      }
+
+      // Obtener y eliminar todos los documentos del centro
+      const documentos = await storage.getDocumentosByCentro(req.params.id);
+      for (const documento of documentos) {
+        // Eliminar archivo del sistema de archivos
+        if (fs.existsSync(documento.rutaArchivo)) {
+          fs.unlinkSync(documento.rutaArchivo);
+        }
+        // Eliminar documento de la base de datos
+        await storage.deleteDocumento(documento.id);
+      }
+
+      // Eliminar el centro
+      const deleted = await storage.deleteCentro(req.params.id);
+      if (!deleted) {
+        return res.status(500).json({ message: "Error al eliminar centro" });
+      }
+
+      res.json({ message: "Centro eliminado correctamente" });
+    } catch (error) {
+      res.status(500).json({ message: "Error al eliminar centro" });
+    }
+  });
+
   // Servir archivos estáticos (uploads)
   app.use("/uploads", express.static(uploadDir));
 

@@ -1,7 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
-import { MapPin, FolderOpen } from "lucide-react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { MapPin, FolderOpen, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useAuth } from "@/contexts/auth-context";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 import type { Centro, Documento } from "@shared/schema";
 
 interface CentroCardProps {

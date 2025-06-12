@@ -8,6 +8,7 @@ export interface IStorage {
   getCentros(): Promise<Centro[]>;
   getCentro(id: string): Promise<Centro | undefined>;
   createCentro(centro: InsertCentro): Promise<Centro>;
+  deleteCentro(id: string): Promise<boolean>;
   
   // Operaciones de documentos
   getDocumentosByCentro(centroId: string): Promise<Documento[]>;
@@ -136,6 +137,10 @@ export class MemStorage implements IStorage {
     const centro: Centro = { ...insertCentro };
     this.centros.set(centro.id, centro);
     return centro;
+  }
+
+  async deleteCentro(id: string): Promise<boolean> {
+    return this.centros.delete(id);
   }
 
   async getDocumentosByCentro(centroId: string): Promise<Documento[]> {
@@ -279,6 +284,13 @@ export class DatabaseStorage implements IStorage {
       .values(insertCentro)
       .returning();
     return centro;
+  }
+
+  async deleteCentro(id: string): Promise<boolean> {
+    const result = await db
+      .delete(centros)
+      .where(eq(centros.id, id));
+    return result.rowCount ? result.rowCount > 0 : false;
   }
 
   async getDocumentosByCentro(centroId: string): Promise<Documento[]> {
