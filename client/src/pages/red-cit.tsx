@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { FileText, Building, Plus, Trash2 } from "lucide-react";
+import redCitLogo from "@assets/REDCIT_H_POS_COMP_RGB_versión digital (2) (2)_1749727144420.png";
 import CentroCard from "@/components/centro-card";
 import DocumentsModal from "@/components/documents-modal";
 import CreateCentroModal from "@/components/create-centro-modal";
@@ -52,9 +53,11 @@ export default function RedCit() {
           <div className="flex items-center justify-between h-16">
             {/* Logo y título */}
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 cit-primary rounded-lg flex items-center justify-center">
-                <FileText className="text-white h-5 w-5" />
-              </div>
+              <img 
+                src={redCitLogo} 
+                alt="RED CIT Logo" 
+                className="h-10 w-auto"
+              />
               <h1 className="text-2xl font-bold text-gray-900" style={{ fontFamily: 'Inter, sans-serif' }}>
                 Documentos CIT
               </h1>
@@ -81,10 +84,10 @@ export default function RedCit() {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-3xl font-bold text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>
-                Red de Centros CIT
+                Red de Centros de Innovación Territorial
               </h2>
               <p className="text-gray-600">
-                Gestiona y consulta los documentos de los 12 centros de la red
+                Gestiona y consulta los documentos de los centros de la red
               </p>
               <div className="mt-4 flex items-center space-x-6 text-sm text-gray-500">
                 <span className="flex items-center">
