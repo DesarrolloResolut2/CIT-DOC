@@ -40,12 +40,24 @@ export function formatDate(date: string | Date | undefined): string {
  * Valida si un archivo es PDF válido
  */
 export function validatePDFFile(file: File): { isValid: boolean; error?: string } {
+  // Verificar extensión
+  if (!file.name.toLowerCase().endsWith('.pdf')) {
+    return { isValid: false, error: "El archivo debe tener extensión .pdf" };
+  }
+
+  // Verificar tipo MIME
   if (file.type !== "application/pdf") {
     return { isValid: false, error: "Solo se permiten archivos PDF" };
   }
   
-  if (file.size > 10 * 1024 * 1024) {
-    return { isValid: false, error: "El archivo debe ser menor a 10MB" };
+  // Verificar tamaño (50MB máximo)
+  if (file.size > 50 * 1024 * 1024) {
+    return { isValid: false, error: "El archivo debe ser menor a 50MB" };
+  }
+
+  // Verificar que el archivo no esté vacío
+  if (file.size === 0) {
+    return { isValid: false, error: "El archivo no puede estar vacío" };
   }
   
   return { isValid: true };

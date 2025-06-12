@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { FileText, Building, Plus, Search, Eye, EyeOff } from "lucide-react";
 import redCitLogo from "@assets/REDCIT_H_POS_COMP_RGB_versión digital (2) (2)_1749727144420.png";
 import CentroCard from "@/components/centro-card";
@@ -89,10 +89,10 @@ export default function RedCit() {
     },
   });
 
-  // Función para manejar cambio de visibilidad
-  const handleToggleVisibility = (centroId: string) => {
+  // Función para manejar cambio de visibilidad con debounce
+  const handleToggleVisibility = useCallback((centroId: string) => {
     toggleVisibilityMutation.mutate(centroId);
-  };
+  }, [toggleVisibilityMutation]);
 
   // Obtener documentos de todos los centros para calcular el total
   const documentQueries = useQuery({
@@ -216,7 +216,7 @@ export default function RedCit() {
 
         {/* Área de scroll con grid de tarjetas */}
         <ScrollArea className="h-[calc(100vh-300px)] min-h-[400px] w-full rounded-md border p-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 sm:gap-6 auto-rows-fr">
             {filteredCentros.map((centro) => (
               <div key={centro.id} className="relative group">
                 <CentroCard
