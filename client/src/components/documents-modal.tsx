@@ -182,12 +182,55 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
   };
 
   // Descargar documento
-  const handleDownload = (documento: Documento) => {
-    window.open(`/api/documentos/${documento.id}/download`, "_blank");
-    toast({
-      title: "Descargando",
-      description: `Descargando: ${documento.nombre}`,
-    });
+  const handleDownload = async (documento: Documento) => {
+    try {
+      const response = await fetch(`/api/documentos/${documento.id}/download`);
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        
+        if (response.status === 404) {
+          toast({
+            title: "Archivo no disponible",
+            description: errorData.deleted 
+              ? "El archivo ha sido eliminado automáticamente porque ya no existe en el servidor."
+              : "El archivo no se encuentra disponible.",
+            variant: "destructive",
+          });
+          
+          // Si el archivo fue eliminado automáticamente, refrescar la lista
+          if (errorData.deleted) {
+            queryClient.invalidateQueries({ queryKey: [`/api/centros/${centro.id}/documentos`] });
+          }
+          return;
+        }
+        
+        throw new Error(errorData.message || "Error al descargar archivo");
+      }
+      
+      // Si la respuesta es exitosa, descargar el archivo
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = documento.nombreArchivo;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      
+      toast({
+        title: "Descarga completada",
+        description: `${documento.nombre} descargado correctamente.`,
+      });
+      
+    } catch (error: any) {
+      toast({
+        title: "Error de descarga",
+        description: error.message || "No se pudo descargar el archivo.",
+        variant: "destructive",
+      });
+    }
   };
 
   // Eliminar documento

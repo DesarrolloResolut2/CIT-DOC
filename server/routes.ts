@@ -156,7 +156,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Verificar que el archivo existe
       if (!fs.existsSync(documento.rutaArchivo)) {
-        return res.status(404).json({ message: "Archivo no encontrado en el servidor" });
+        // Si el archivo no existe, eliminar el registro huérfano de la base de datos
+        console.log(`Archivo huérfano detectado: ${documento.rutaArchivo}. Eliminando registro...`);
+        await storage.deleteDocumento(parseInt(req.params.id));
+        return res.status(404).json({ 
+          message: "Archivo no encontrado. El documento ha sido eliminado del sistema.",
+          deleted: true 
+        });
       }
 
       // Configurar headers para descarga
@@ -166,6 +172,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Enviar archivo
       res.sendFile(path.resolve(documento.rutaArchivo));
     } catch (error) {
+      console.error("Error al descargar documento:", error);
       res.status(500).json({ message: "Error al descargar documento" });
     }
   });
