@@ -1,8 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { FileText, Building } from "lucide-react";
+import { FileText, Building, Plus, Trash2 } from "lucide-react";
 import CentroCard from "@/components/centro-card";
 import DocumentsModal from "@/components/documents-modal";
+import AuthButton from "@/components/auth-button";
+import { useAuth } from "@/contexts/auth-context";
+import { Button } from "@/components/ui/button";
 import type { Centro } from "@shared/schema";
 
 /**
@@ -12,6 +15,9 @@ import type { Centro } from "@shared/schema";
 export default function RedCit() {
   // Estado para el modal de documentos
   const [selectedCentro, setSelectedCentro] = useState<Centro | null>(null);
+  
+  // Contexto de autenticación
+  const { isAuthenticated } = useAuth();
 
   // Consulta para obtener todos los centros CIT
   const { data: centros = [], isLoading } = useQuery<Centro[]>({
@@ -50,8 +56,12 @@ export default function RedCit() {
               </h1>
             </div>
             
-            {/* Indicador de sección activa */}
-            <div className="flex items-center space-x-2">
+            {/* Controles de la derecha */}
+            <div className="flex items-center space-x-4">
+              {/* Botón de autenticación - siempre visible */}
+              <AuthButton />
+              
+              {/* Indicador de sección activa */}
               <div className="px-3 py-1 bg-blue-100 rounded-full">
                 <span className="text-sm font-medium text-blue-600">RED CIT</span>
               </div>
@@ -64,21 +74,40 @@ export default function RedCit() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Título de sección y estadísticas */}
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Red de Centros CIT
-          </h2>
-          <p className="text-gray-600">
-            Gestiona y consulta los documentos de los 12 centros de la red
-          </p>
-          <div className="mt-4 flex items-center space-x-6 text-sm text-gray-500">
-            <span className="flex items-center">
-              <Building className="h-4 w-4 mr-2" />
-              12 Centros
-            </span>
-            <span className="flex items-center">
-              <FileText className="h-4 w-4 mr-2" />
-              {totalDocs} Documentos
-            </span>
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>
+                Red de Centros CIT
+              </h2>
+              <p className="text-gray-600">
+                Gestiona y consulta los documentos de los 12 centros de la red
+              </p>
+              <div className="mt-4 flex items-center space-x-6 text-sm text-gray-500">
+                <span className="flex items-center">
+                  <Building className="h-4 w-4 mr-2" />
+                  12 Centros
+                </span>
+                <span className="flex items-center">
+                  <FileText className="h-4 w-4 mr-2" />
+                  {totalDocs} Documentos
+                </span>
+              </div>
+            </div>
+            
+            {/* Botones de administración - solo visibles para usuarios autenticados */}
+            {isAuthenticated && (
+              <div className="flex space-x-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="flex items-center gap-2"
+                  onClick={() => {/* TODO: Implementar creación de centro */}}
+                >
+                  <Plus className="h-4 w-4" />
+                  Nuevo Centro
+                </Button>
+              </div>
+            )}
           </div>
         </div>
 
