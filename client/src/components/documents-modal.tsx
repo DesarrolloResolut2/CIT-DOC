@@ -314,7 +314,9 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
                     Aún no hay documentos
                   </h5>
                   <p className="text-gray-600">
-                    Sube el primer documento para este centro
+                    {isAuthenticated 
+                      ? "Sube el primer documento para este centro" 
+                      : "Este centro no tiene documentos disponibles"}
                   </p>
                 </div>
               ) : (
