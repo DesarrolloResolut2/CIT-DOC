@@ -1,0 +1,105 @@
+@radix-ui_react-dial….js?v=a76fbf4b:1408 Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+documents-modal.tsx:39 Documentos recibidos: 
+[]
+documents-modal.tsx:39 Documentos recibidos: 
+[]
+documents-modal.tsx:39 Documentos recibidos: 
+[]
+length
+: 
+0
+[[Prototype]]
+: 
+Array(0)
+documents-modal.tsx:39 Documentos recibidos: 
+[]
+documents-modal.tsx:39 Documentos recibidos: 
+(12) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+0
+: 
+{id: 'madrid', nombre: 'CIT Madrid', ubicacion: 'Madrid', region: 'Comunidad de Madrid', lineasTrabajo: Array(3)}
+1
+: 
+{id: 'barcelona', nombre: 'CIT Barcelona', ubicacion: 'Barcelona', region: 'Cataluña', lineasTrabajo: Array(3)}
+2
+: 
+{id: 'valencia', nombre: 'CIT Valencia', ubicacion: 'Valencia', region: 'Comunidad Valenciana', lineasTrabajo: Array(3)}
+3
+: 
+{id: 'sevilla', nombre: 'CIT Sevilla', ubicacion: 'Sevilla', region: 'Andalucía', lineasTrabajo: Array(3)}
+4
+: 
+{id: 'bilbao', nombre: 'CIT Bilbao', ubicacion: 'Bilbao', region: 'País Vasco', lineasTrabajo: Array(3)}
+5
+: 
+{id: 'zaragoza', nombre: 'CIT Zaragoza', ubicacion: 'Zaragoza', region: 'Aragón', lineasTrabajo: Array(3)}
+6
+: 
+{id: 'vigo', nombre: 'CIT Vigo', ubicacion: 'Vigo', region: 'Galicia', lineasTrabajo: Array(3)}
+7
+: 
+{id: 'palma', nombre: 'CIT Palma', ubicacion: 'Palma', region: 'Islas Baleares', lineasTrabajo: Array(3)}
+8
+: 
+{id: 'laspalmas', nombre: 'CIT Las Palmas', ubicacion: 'Las Palmas', region: 'Canarias', lineasTrabajo: Array(3)}
+9
+: 
+{id: 'murcia', nombre: 'CIT Murcia', ubicacion: 'Murcia', region: 'Región de Murcia', lineasTrabajo: Array(3)}
+10
+: 
+{id: 'santander', nombre: 'CIT Santander', ubicacion: 'Santander', region: 'Cantabria', lineasTrabajo: Array(3)}
+11
+: 
+{id: 'teruel', nombre: 'CIT Teruel', ubicacion: 'Teruel', region: 'Aragón', lineasTrabajo: Array(3)}
+length
+: 
+12
+[[Prototype]]
+: 
+Array(0)
+documents-modal.tsx:39 Documentos recibidos: 
+(12) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+0
+: 
+{id: 'madrid', nombre: 'CIT Madrid', ubicacion: 'Madrid', region: 'Comunidad de Madrid', lineasTrabajo: Array(3)}
+1
+: 
+{id: 'barcelona', nombre: 'CIT Barcelona', ubicacion: 'Barcelona', region: 'Cataluña', lineasTrabajo: Array(3)}
+2
+: 
+{id: 'valencia', nombre: 'CIT Valencia', ubicacion: 'Valencia', region: 'Comunidad Valenciana', lineasTrabajo: Array(3)}
+3
+: 
+{id: 'sevilla', nombre: 'CIT Sevilla', ubicacion: 'Sevilla', region: 'Andalucía', lineasTrabajo: Array(3)}
+4
+: 
+{id: 'bilbao', nombre: 'CIT Bilbao', ubicacion: 'Bilbao', region: 'País Vasco', lineasTrabajo: Array(3)}
+5
+: 
+{id: 'zaragoza', nombre: 'CIT Zaragoza', ubicacion: 'Zaragoza', region: 'Aragón', lineasTrabajo: Array(3)}
+6
+: 
+{id: 'vigo', nombre: 'CIT Vigo', ubicacion: 'Vigo', region: 'Galicia', lineasTrabajo: Array(3)}
+7
+: 
+{id: 'palma', nombre: 'CIT Palma', ubicacion: 'Palma', region: 'Islas Baleares', lineasTrabajo: Array(3)}
+8
+: 
+{id: 'laspalmas', nombre: 'CIT Las Palmas', ubicacion: 'Las Palmas', region: 'Canarias', lineasTrabajo: Array(3)}
+9
+: 
+{id: 'murcia', nombre: 'CIT Murcia', ubicacion: 'Murcia', region: 'Región de Murcia', lineasTrabajo: Array(3)}
+10
+: 
+{id: 'santander', nombre: 'CIT Santander', ubicacion: 'Santander', region: 'Cantabria', lineasTrabajo: Array(3)}
+11
+: 
+{id: 'teruel', nombre: 'CIT Teruel', ubicacion: 'Teruel', region: 'Aragón', lineasTrabajo: Array(3)}
+length
+: 
+12
+[[Prototype]]
+: 
+Array(0)
+﻿

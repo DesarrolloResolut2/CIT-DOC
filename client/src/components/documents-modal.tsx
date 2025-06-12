@@ -31,12 +31,9 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
 
   // Consulta para obtener documentos del centro
   const { data: documentos = [], isLoading } = useQuery<Documento[]>({
-    queryKey: ["/api/centros", centro.id, "documentos"],
+    queryKey: [`/api/centros/${centro.id}/documentos`],
     enabled: isOpen,
   });
-
-  // Debug temporal - ver qué datos llegan
-  console.log("Documentos recibidos:", documentos);
 
   // Mutación para subir documento
   const uploadMutation = useMutation({
@@ -69,7 +66,7 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
     },
     onSuccess: () => {
       // Invalidar solo la consulta específica del centro
-      queryClient.invalidateQueries({ queryKey: ["/api/centros", centro.id, "documentos"] });
+      queryClient.invalidateQueries({ queryKey: [`/api/centros/${centro.id}/documentos`] });
       toast({
         title: "Documento subido",
         description: "El documento se ha subido correctamente.",
@@ -94,7 +91,7 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
       await apiRequest("DELETE", `/api/documentos/${documentoId}`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/centros", centro.id, "documentos"] });
+      queryClient.invalidateQueries({ queryKey: [`/api/centros/${centro.id}/documentos`] });
       toast({
         title: "Documento eliminado",
         description: "El documento se ha eliminado correctamente.",

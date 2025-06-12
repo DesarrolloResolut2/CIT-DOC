@@ -16,8 +16,7 @@ interface CentroCardProps {
 export default function CentroCard({ centro, onViewDocuments }: CentroCardProps) {
   // Consulta para obtener documentos del centro (solo para el contador)
   const { data: documentos = [] } = useQuery<Documento[]>({
-    queryKey: ["/api/centros", centro.id, "documentos"],
-    queryFn: () => fetch(`/api/centros/${centro.id}/documentos`, { credentials: "include" }).then(res => res.json()),
+    queryKey: [`/api/centros/${centro.id}/documentos`],
   });
 
   const documentCount = documentos.length;
