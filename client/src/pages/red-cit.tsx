@@ -89,8 +89,20 @@ export default function RedCit() {
     toggleVisibilityMutation.mutate(centroId);
   };
 
-  // Contar documentos totales - simplificado para evitar problemas de cache
-  const totalDocs = 0;
+  // Obtener documentos de todos los centros para calcular el total
+  const documentQueries = useQuery({
+    queryKey: ["total-documents", filteredCentros.map(c => c.id)],
+    queryFn: async () => {
+      const promises = filteredCentros.map(centro => 
+        fetch(`/api/centros/${centro.id}/documentos`).then(res => res.json())
+      );
+      const results = await Promise.all(promises);
+      return results.flat().length;
+    },
+    enabled: filteredCentros.length > 0,
+  });
+
+  const totalDocs = documentQueries.data || 0;
 
   if (isLoading) {
     return (
