@@ -225,14 +225,14 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
         </DialogHeader>
 
         <div className="space-y-8">
-          {/* Área de subida de archivos */}
-          <div>
-            <h4 className="text-lg font-semibold text-gray-900 mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>
-              Subir Documento
-            </h4>
-            
-            {isAuthenticated ? (
-              /* Zona de drag & drop - solo para usuarios autenticados */
+          {/* Área de subida de archivos - solo visible para usuarios autenticados */}
+          {isAuthenticated && (
+            <div>
+              <h4 className="text-lg font-semibold text-gray-900 mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>
+                Subir Documento
+              </h4>
+              
+              {/* Zona de drag & drop */}
               <div
                 className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${
                   isUploading 
@@ -273,35 +273,18 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
                   disabled={isUploading}
                 />
               </div>
-            ) : (
-              /* Vista bloqueada para usuarios no autenticados */
-              <div className="border-2 border-dashed rounded-xl p-8 text-center bg-gray-50 border-gray-200">
-                <div className="space-y-4">
-                  <div className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto">
-                    <Lock className="h-8 w-8 text-gray-400" />
-                  </div>
-                  <div>
-                    <p className="text-lg font-medium text-gray-500">
-                      Función restringida
-                    </p>
-                    <p className="text-sm text-gray-400 mt-1">
-                      Inicia sesión como administrador para subir documentos
-                    </p>
-                  </div>
+              
+              {/* Indicador de progreso de subida */}
+              {isUploading && (
+                <div className="mt-4 space-y-2">
+                  <Progress value={uploadProgress} className="w-full" />
+                  <p className="text-sm text-gray-600 text-center">
+                    Subiendo documento... {Math.round(uploadProgress)}%
+                  </p>
                 </div>
-              </div>
-            )}
-            
-            {/* Indicador de progreso de subida */}
-            {isUploading && (
-              <div className="mt-4 space-y-2">
-                <Progress value={uploadProgress} className="w-full" />
-                <p className="text-sm text-gray-600 text-center">
-                  Subiendo documento... {Math.round(uploadProgress)}%
-                </p>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          )}
           
           {/* Lista de documentos */}
           <div>
