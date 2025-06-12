@@ -23,7 +23,8 @@ export default function CreateCentroModal({ isOpen, onClose }: CreateCentroModal
     nombre: "",
     ubicacion: "",
     region: "",
-    lineasTrabajo: []
+    lineasTrabajo: [],
+    visible: true
   });
   const [lineasTrabajoText, setLineasTrabajoText] = useState("");
 
@@ -56,7 +57,8 @@ export default function CreateCentroModal({ isOpen, onClose }: CreateCentroModal
       nombre: "",
       ubicacion: "",
       region: "",
-      lineasTrabajo: []
+      lineasTrabajo: [],
+      visible: true
     });
     setLineasTrabajoText("");
   };

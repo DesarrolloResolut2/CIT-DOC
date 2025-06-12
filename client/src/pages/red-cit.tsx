@@ -42,13 +42,16 @@ export default function RedCit() {
     queryKey: isAuthenticated ? ["/api/centros"] : ["/api/centros/visibles"],
   });
 
-  // Filtrar centros por búsqueda de ID
+  // Filtrar centros por búsqueda de ID con debouncing
   const filteredCentros = useMemo(() => {
     if (!searchTerm.trim()) return centros;
     
+    const searchLower = searchTerm.toLowerCase().trim();
     return centros.filter(centro => 
-      centro.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      centro.nombre.toLowerCase().includes(searchTerm.toLowerCase())
+      centro.id.toLowerCase().includes(searchLower) ||
+      centro.nombre.toLowerCase().includes(searchLower) ||
+      centro.ubicacion.toLowerCase().includes(searchLower) ||
+      centro.region.toLowerCase().includes(searchLower)
     );
   }, [centros, searchTerm]);
 
@@ -69,7 +72,9 @@ export default function RedCit() {
       return response.json();
     },
     onSuccess: () => {
+      // Invalidar ambas queries para mantener consistencia
       queryClient.invalidateQueries({ queryKey: ["/api/centros"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/centros/visibles"] });
       toast({
         title: "Visibilidad actualizada",
         description: "La visibilidad del centro ha sido cambiada.",
@@ -210,7 +215,7 @@ export default function RedCit() {
         </div>
 
         {/* Área de scroll con grid de tarjetas */}
-        <ScrollArea className="h-[70vh] w-full rounded-md border p-4">
+        <ScrollArea className="h-[calc(100vh-300px)] min-h-[400px] w-full rounded-md border p-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredCentros.map((centro) => (
               <div key={centro.id} className="relative group">
@@ -229,7 +234,9 @@ export default function RedCit() {
                       onClick={() => handleToggleVisibility(centro.id)}
                       disabled={toggleVisibilityMutation.isPending}
                     >
-                      {centro.visible ? (
+                      {toggleVisibilityMutation.isPending ? (
+                        <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-gray-600"></div>
+                      ) : centro.visible ? (
                         <Eye className="h-4 w-4" />
                       ) : (
                         <EyeOff className="h-4 w-4" />

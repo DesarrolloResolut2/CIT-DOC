@@ -29,14 +29,14 @@ const storage_multer = multer.diskStorage({
 const upload = multer({
   storage: storage_multer,
   limits: {
-    fileSize: 10 * 1024 * 1024, // 10MB límite
+    fileSize: 50 * 1024 * 1024, // 50MB límite aumentado
   },
   fileFilter: (req, file, cb) => {
-    // Solo permitir archivos PDF
-    if (file.mimetype === "application/pdf") {
+    // Validar archivos PDF tanto por MIME type como por extensión
+    if (file.mimetype === "application/pdf" && file.originalname.toLowerCase().endsWith('.pdf')) {
       cb(null, true);
     } else {
-      cb(new Error("Solo se permiten archivos PDF"));
+      cb(new Error("Solo se permiten archivos PDF válidos"));
     }
   }
 });
@@ -157,7 +157,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Verificar que el archivo existe
       if (!fs.existsSync(documento.rutaArchivo)) {
         // Si el archivo no existe, eliminar el registro huérfano de la base de datos
-        console.log(`Archivo huérfano detectado: ${documento.rutaArchivo}. Eliminando registro...`);
         await storage.deleteDocumento(parseInt(req.params.id));
         return res.status(404).json({ 
           message: "Archivo no encontrado. El documento ha sido eliminado del sistema.",
@@ -205,7 +204,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Ruta para crear un nuevo centro
   app.post("/api/centros", async (req, res) => {
     try {
-      const resultado = insertCentroSchema.safeParse(req.body);
+      // Sanitizar entrada
+      const sanitizedBody = {
+        ...req.body,
+        id: req.body.id?.toString().trim(),
+        nombre: req.body.nombre?.toString().trim(),
+        ubicacion: req.body.ubicacion?.toString().trim(),
+        region: req.body.region?.toString().trim()
+      };
+
+      const resultado = insertCentroSchema.safeParse(sanitizedBody);
       if (!resultado.success) {
         return res.status(400).json({ 
           message: "Datos de centro inválidos", 
