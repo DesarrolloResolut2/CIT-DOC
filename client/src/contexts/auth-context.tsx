@@ -35,12 +35,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const response = await fetch("/api/auth/login", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
         body: JSON.stringify({ password }),
+        credentials: "same-origin"
       });
+      
+      console.log("Respuesta de login:", response.status, response.statusText);
       
       if (response.ok) {
         const data = await response.json();
+        console.log("Datos de respuesta:", data);
         setIsLoggedIn(true);
         localStorage.setItem("cit-app-auth", "true");
         
@@ -50,9 +57,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
         
         return true;
+      } else {
+        const errorData = await response.text();
+        console.error("Error de login:", response.status, errorData);
+        return false;
       }
-      return false;
     } catch (error) {
+      console.error("Error de red en login:", error);
       return false;
     }
   };
@@ -61,8 +72,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const response = await fetch("/api/auth/login", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
         body: JSON.stringify({ password }),
+        credentials: "same-origin"
       });
       
       if (response.ok) {
@@ -75,6 +90,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       return false;
     } catch (error) {
+      console.error("Error en adminLogin:", error);
       return false;
     }
   };
