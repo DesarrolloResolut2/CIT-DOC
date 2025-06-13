@@ -10,6 +10,7 @@ export interface IStorage {
   getCentrosVisibles(): Promise<Centro[]>;
   getCentro(id: string): Promise<Centro | undefined>;
   createCentro(centro: InsertCentro): Promise<Centro>;
+  updateCentro(id: string, centro: Partial<InsertCentro>): Promise<Centro | undefined>;
   deleteCentro(id: string): Promise<boolean>;
   toggleCentroVisibility(id: string): Promise<boolean>;
   
@@ -165,6 +166,15 @@ export class MemStorage implements IStorage {
     const centro: Centro = { ...insertCentro, visible: insertCentro.visible ?? true };
     this.centros.set(centro.id, centro);
     return centro;
+  }
+
+  async updateCentro(id: string, updateData: Partial<InsertCentro>): Promise<Centro | undefined> {
+    const centro = this.centros.get(id);
+    if (!centro) return undefined;
+    
+    const updatedCentro: Centro = { ...centro, ...updateData };
+    this.centros.set(id, updatedCentro);
+    return updatedCentro;
   }
 
   async deleteCentro(id: string): Promise<boolean> {
@@ -425,6 +435,20 @@ export class DatabaseStorage implements IStorage {
       .values(insertCentro)
       .returning();
     return centro;
+  }
+
+  async updateCentro(id: string, updateData: Partial<InsertCentro>): Promise<Centro | undefined> {
+    try {
+      const [centro] = await db
+        .update(centros)
+        .set(updateData)
+        .where(eq(centros.id, id))
+        .returning();
+      return centro || undefined;
+    } catch (error) {
+      console.error("Error al actualizar centro:", error);
+      return undefined;
+    }
   }
 
   async deleteCentro(id: string): Promise<boolean> {

@@ -404,6 +404,46 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Ruta para editar un centro
+  app.put("/api/centros/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      
+      // Verificar que el centro existe
+      const existingCentro = await storage.getCentro(id);
+      if (!existingCentro) {
+        return res.status(404).json({ message: "Centro no encontrado" });
+      }
+
+      // Validar datos de entrada
+      const resultado = insertCentroSchema.partial().safeParse(req.body);
+      if (!resultado.success) {
+        return res.status(400).json({ 
+          message: "Datos inválidos", 
+          errors: resultado.error.errors 
+        });
+      }
+
+      // Si se está cambiando el ID, verificar que no exista
+      if (resultado.data.id && resultado.data.id !== id) {
+        const centroWithNewId = await storage.getCentro(resultado.data.id);
+        if (centroWithNewId) {
+          return res.status(409).json({ message: "Ya existe un centro con ese ID" });
+        }
+      }
+
+      const centroActualizado = await storage.updateCentro(id, resultado.data);
+      if (!centroActualizado) {
+        return res.status(500).json({ message: "Error al actualizar centro" });
+      }
+
+      res.json(centroActualizado);
+    } catch (error) {
+      console.error("Error al editar centro:", error);
+      res.status(500).json({ message: "Error al editar centro" });
+    }
+  });
+
   // Ruta para eliminar un centro
   app.delete("/api/centros/:id", async (req, res) => {
     try {
