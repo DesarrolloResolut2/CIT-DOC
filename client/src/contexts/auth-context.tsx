@@ -7,6 +7,7 @@ interface AuthContextType {
   adminLogin: (password: string) => boolean;
   logout: () => void;
   adminLogout: () => void;
+  clearAllAuth: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -62,6 +63,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.removeItem("cit-admin-auth");
   };
 
+  // Función para limpiar completamente la autenticación
+  const clearAllAuth = () => {
+    setIsLoggedIn(false);
+    setIsAdminAuthenticated(false);
+    localStorage.removeItem("cit-app-auth");
+    localStorage.removeItem("cit-admin-auth");
+  };
+
   return (
     <AuthContext.Provider value={{ 
       isLoggedIn, 
@@ -69,7 +78,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       login, 
       adminLogin, 
       logout, 
-      adminLogout 
+      adminLogout,
+      clearAllAuth
     }}>
       {children}
     </AuthContext.Provider>
