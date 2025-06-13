@@ -212,88 +212,151 @@ export class DatabaseStorage implements IStorage {
       this.hasInitialized = true;
       const centrosData: InsertCentro[] = [
         {
-          id: "madrid",
-          nombre: "CIT Madrid",
-          ubicacion: "Madrid",
-          region: "Comunidad de Madrid",
-          lineasTrabajo: ["Innovación", "Tecnología", "I+D+i"]
+          id: "Badajoz",
+          nombre: "CIT Lab Badajoz",
+          ubicacion: "Badajoz",
+          region: "Extremadura",
+          lineasTrabajo: ["Innovación", "Tecnología", "Laboratorio"]
         },
         {
-          id: "barcelona",
-          nombre: "CIT Barcelona",
-          ubicacion: "Barcelona",
-          region: "Cataluña",
-          lineasTrabajo: ["Biotecnología", "Salud", "Farmacia"]
+          id: "Cáceres",
+          nombre: "CIT Circular FAB Cáceres",
+          ubicacion: "Cáceres",
+          region: "Extremadura",
+          lineasTrabajo: ["Economía Circular", "Fabricación", "Sostenibilidad"]
         },
         {
-          id: "valencia",
-          nombre: "CIT Valencia",
-          ubicacion: "Valencia",
-          region: "Comunidad Valenciana",
-          lineasTrabajo: ["Agroalimentario", "Sostenibilidad", "Medio Ambiente"]
-        },
-        {
-          id: "sevilla",
-          nombre: "CIT Sevilla",
-          ubicacion: "Sevilla",
+          id: "Jaén",
+          nombre: "CIT Jaén",
+          ubicacion: "Jaén",
           region: "Andalucía",
-          lineasTrabajo: ["Energías Renovables", "Solar", "Eficiencia"]
+          lineasTrabajo: ["Olivar", "Agroalimentario", "Aceite"]
         },
         {
-          id: "bilbao",
-          nombre: "CIT Bilbao",
-          ubicacion: "Bilbao",
-          region: "País Vasco",
-          lineasTrabajo: ["Industrial", "Manufactura", "Metalurgia"]
+          id: "León",
+          nombre: "CIT León Sostenible",
+          ubicacion: "León",
+          region: "Castilla y León",
+          lineasTrabajo: ["Sostenibilidad", "Minería", "Energía"]
         },
         {
-          id: "zaragoza",
-          nombre: "CIT Zaragoza",
-          ubicacion: "Zaragoza",
-          region: "Aragón",
-          lineasTrabajo: ["Logística", "Transporte", "Movilidad"]
+          id: "Cuenca",
+          nombre: "CIT Cuenca",
+          ubicacion: "Cuenca",
+          region: "Castilla-La Mancha",
+          lineasTrabajo: ["Patrimonio", "Turismo", "Cultural"]
         },
         {
-          id: "vigo",
-          nombre: "CIT Vigo",
-          ubicacion: "Vigo",
-          region: "Galicia",
-          lineasTrabajo: ["Marino", "Pesca", "Acuicultura"]
-        },
-        {
-          id: "palma",
-          nombre: "CIT Palma",
-          ubicacion: "Palma",
-          region: "Islas Baleares",
-          lineasTrabajo: ["Turismo", "Hospitalidad", "Servicios"]
-        },
-        {
-          id: "laspalmas",
-          nombre: "CIT Las Palmas",
-          ubicacion: "Las Palmas",
-          region: "Canarias",
-          lineasTrabajo: ["Eólica", "Insular", "Sostenible"]
-        },
-        {
-          id: "murcia",
-          nombre: "CIT Murcia",
-          ubicacion: "Murcia",
-          region: "Región de Murcia",
-          lineasTrabajo: ["Agricultura", "Alimentaria", "Conservación"]
-        },
-        {
-          id: "santander",
-          nombre: "CIT Santander",
-          ubicacion: "Santander",
-          region: "Cantabria",
-          lineasTrabajo: ["Náutica", "Ingeniería", "Coastal"]
-        },
-        {
-          id: "teruel",
+          id: "Teruel",
           nombre: "CIT Teruel",
           ubicacion: "Teruel",
           region: "Aragón",
           lineasTrabajo: ["Rural", "Desarrollo", "Territorial"]
+        },
+        {
+          id: "Soria",
+          nombre: "CIT Soria",
+          ubicacion: "Soria",
+          region: "Castilla y León",
+          lineasTrabajo: ["Despoblación", "Innovación Rural", "Desarrollo"]
+        },
+        {
+          id: "Alto Aragón",
+          nombre: "CIT Alto Aragón",
+          ubicacion: "Huesca",
+          region: "Aragón",
+          lineasTrabajo: ["Montaña", "Pirineos", "Turismo Rural"]
+        },
+        {
+          id: "Valencia",
+          nombre: "CIT Valencia",
+          ubicacion: "Valencia",
+          region: "Comunidad Valenciana",
+          lineasTrabajo: ["Agroalimentario", "Cítricos", "Innovación"]
+        },
+        {
+          id: "Lugo",
+          nombre: "CIT Lugo",
+          ubicacion: "Lugo",
+          region: "Galicia",
+          lineasTrabajo: ["Forestal", "Madera", "Bioeconomía"]
+        },
+        {
+          id: "Ourense",
+          nombre: "CIT Ourense",
+          ubicacion: "Ourense",
+          region: "Galicia",
+          lineasTrabajo: ["Termal", "Bienestar", "Salud"]
+        },
+        {
+          id: "Asturias",
+          nombre: "CIT Asturias",
+          ubicacion: "Oviedo",
+          region: "Asturias",
+          lineasTrabajo: ["Industrial", "Siderurgia", "Energía"]
+        },
+        {
+          id: "Guadalajara",
+          nombre: "CIT Guadalajara",
+          ubicacion: "Guadalajara",
+          region: "Castilla-La Mancha",
+          lineasTrabajo: ["Logística", "Automoción", "Industrial"]
+        },
+        {
+          id: "Tarragona",
+          nombre: "CIT Tarragona",
+          ubicacion: "Tarragona",
+          region: "Cataluña",
+          lineasTrabajo: ["Químico", "Petroquímico", "Industrial"]
+        },
+        {
+          id: "Castellón",
+          nombre: "CIT Castellón",
+          ubicacion: "Castellón",
+          region: "Comunidad Valenciana",
+          lineasTrabajo: ["Cerámica", "Azulejo", "Materiales"]
+        },
+        {
+          id: "Navarra",
+          nombre: "CIT Navarra",
+          ubicacion: "Pamplona",
+          region: "Navarra",
+          lineasTrabajo: ["Renovables", "Eólica", "Energía"]
+        },
+        {
+          id: "Burgos",
+          nombre: "CIT Burgos",
+          ubicacion: "Burgos",
+          region: "Castilla y León",
+          lineasTrabajo: ["Automoción", "Industrial", "Logística"]
+        },
+        {
+          id: "Lleida",
+          nombre: "CIT Célula de Innovacion Terres de Lleida, Pirineu i Aran",
+          ubicacion: "Lleida",
+          region: "Cataluña",
+          lineasTrabajo: ["Agroalimentario", "Frutas", "Rural"]
+        },
+        {
+          id: "Palencia",
+          nombre: "CIT Palencia",
+          ubicacion: "Palencia",
+          region: "Castilla y León",
+          lineasTrabajo: ["Agroalimentario", "Cereales", "Ganadería"]
+        },
+        {
+          id: "Vall d'aran",
+          nombre: "CIT HÉPIC Vall d'Arán",
+          ubicacion: "Vall d'Aran",
+          region: "Cataluña",
+          lineasTrabajo: ["Turismo", "Montaña", "Nieve"]
+        },
+        {
+          id: "Ciudad Real",
+          nombre: "CIT Ciudad Real",
+          ubicacion: "Ciudad Real",
+          region: "Castilla-La Mancha",
+          lineasTrabajo: ["Vitivinícola", "Agricultura", "Alimentaria"]
         }
       ];
 
