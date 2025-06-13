@@ -83,7 +83,7 @@ export class MemStorage implements IStorage {
         nombre: "CIT Zaragoza",
         ubicacion: "Zaragoza",
         region: "Aragón",
-        lineasTrabajo: ["Logística", "Transporte", "Movilidad"],
+        lineasTrabajo: [],
         visible: true
       },
       {
@@ -91,7 +91,7 @@ export class MemStorage implements IStorage {
         nombre: "CIT Vigo",
         ubicacion: "Vigo",
         region: "Galicia",
-        lineasTrabajo: ["Marino", "Pesca", "Acuicultura"],
+        lineasTrabajo: [],
         visible: true
       },
       {
@@ -99,7 +99,7 @@ export class MemStorage implements IStorage {
         nombre: "CIT Palma",
         ubicacion: "Palma",
         region: "Islas Baleares",
-        lineasTrabajo: ["Turismo", "Hospitalidad", "Servicios"],
+        lineasTrabajo: [],
         visible: true
       },
       {
@@ -107,7 +107,7 @@ export class MemStorage implements IStorage {
         nombre: "CIT Las Palmas",
         ubicacion: "Las Palmas",
         region: "Canarias",
-        lineasTrabajo: ["Eólica", "Insular", "Sostenible"],
+        lineasTrabajo: [],
         visible: true
       },
       {
@@ -115,7 +115,7 @@ export class MemStorage implements IStorage {
         nombre: "CIT Murcia",
         ubicacion: "Murcia",
         region: "Región de Murcia",
-        lineasTrabajo: ["Agricultura", "Alimentaria", "Conservación"],
+        lineasTrabajo: [],
         visible: true
       },
       {
@@ -123,7 +123,7 @@ export class MemStorage implements IStorage {
         nombre: "CIT Santander",
         ubicacion: "Santander",
         region: "Cantabria",
-        lineasTrabajo: ["Náutica", "Ingeniería", "Coastal"],
+        lineasTrabajo: [],
         visible: true
       },
       {
@@ -131,7 +131,7 @@ export class MemStorage implements IStorage {
         nombre: "CIT Teruel",
         ubicacion: "Teruel",
         region: "Aragón",
-        lineasTrabajo: ["Rural", "Desarrollo", "Territorial"],
+        lineasTrabajo: [],
         visible: true
       }
     ];
