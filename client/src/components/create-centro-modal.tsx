@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -113,6 +113,9 @@ export default function CreateCentroModal({ isOpen, onClose }: CreateCentroModal
             <Plus className="h-5 w-5" />
             Crear Nuevo Centro CIT
           </DialogTitle>
+          <DialogDescription>
+            Completa los campos para agregar un nuevo centro a la red CIT
+          </DialogDescription>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-4">

@@ -248,7 +248,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Validación adicional de archivo PDF
       if (!req.file.originalname.toLowerCase().endsWith('.pdf')) {
-        fs.unlinkSync(req.file.path);
+        try {
+          fs.unlinkSync(req.file.path);
+        } catch (unlinkError) {
+          console.error("Error al eliminar archivo temporal:", unlinkError);
+        }
         return res.status(400).json({ message: "Solo se permiten archivos PDF" });
       }
 
@@ -256,7 +260,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const centro = await storage.getCentro(req.params.id);
       if (!centro) {
         // Eliminar archivo subido si el centro no existe
-        fs.unlinkSync(req.file.path);
+        try {
+          fs.unlinkSync(req.file.path);
+        } catch (unlinkError) {
+          console.error("Error al eliminar archivo temporal:", unlinkError);
+        }
         return res.status(404).json({ message: "Centro no encontrado" });
       }
 
@@ -276,21 +284,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const resultado = insertDocumentoSchema.safeParse(documentoData);
       if (!resultado.success) {
         // Eliminar archivo subido si la validación falla
-        fs.unlinkSync(req.file.path);
+        try {
+          fs.unlinkSync(req.file.path);
+        } catch (unlinkError) {
+          console.error("Error al eliminar archivo temporal:", unlinkError);
+        }
         return res.status(400).json({ message: "Datos de documento inválidos", errors: resultado.error.errors });
       }
 
       const documento = await storage.createDocumento(resultado.data);
       
       // Limpiar el archivo temporal
-      fs.unlinkSync(req.file.path);
+      try {
+        fs.unlinkSync(req.file.path);
+      } catch (unlinkError) {
+        console.error("Error al eliminar archivo temporal después del éxito:", unlinkError);
+        // No devolver error aquí porque el documento ya se guardó exitosamente
+      }
       
       res.status(201).json(documento);
     } catch (error) {
       // Eliminar archivo subido en caso de error
       if (req.file) {
-        fs.unlinkSync(req.file.path);
+        try {
+          fs.unlinkSync(req.file.path);
+        } catch (unlinkError) {
+          console.error("Error al eliminar archivo temporal:", unlinkError);
+        }
       }
+      console.error("Error al subir documento:", error);
       res.status(500).json({ message: "Error al subir documento" });
     }
   });
