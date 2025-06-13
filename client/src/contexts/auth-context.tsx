@@ -33,17 +33,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = async (password: string): Promise<boolean> => {
     try {
-      const response = await fetch("/api/auth/login", {
+      const response = await fetch(`/api/auth/login?t=${Date.now()}`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
-          "Accept": "application/json"
+          "Accept": "application/json",
+          "Cache-Control": "no-cache"
         },
         body: JSON.stringify({ password }),
-        credentials: "same-origin"
+        credentials: "same-origin",
+        cache: "no-store"
       });
       
       console.log("Respuesta de login:", response.status, response.statusText);
+      console.log("URL de petición:", response.url);
       
       if (response.ok) {
         const data = await response.json();
@@ -70,14 +73,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const adminLogin = async (password: string): Promise<boolean> => {
     try {
-      const response = await fetch("/api/auth/login", {
+      const response = await fetch(`/api/auth/login?t=${Date.now()}`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
-          "Accept": "application/json"
+          "Accept": "application/json",
+          "Cache-Control": "no-cache"
         },
         body: JSON.stringify({ password }),
-        credentials: "same-origin"
+        credentials: "same-origin",
+        cache: "no-store"
       });
       
       if (response.ok) {
