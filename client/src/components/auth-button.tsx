@@ -32,7 +32,7 @@ export default function AuthButton() {
     } else {
       toast({
         title: "Contraseña incorrecta",
-        description: "La contraseña esperada es: DocumentacioncitmitecociudenREDCIT25",
+        description: "La contraseña esperada es: NodocitmitecociudenOT25",
         variant: "destructive",
       });
     }

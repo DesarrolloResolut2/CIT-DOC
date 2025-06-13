@@ -14,7 +14,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 // Contraseñas fijas para el sistema
 const APP_PASSWORD = "DocumentacioncitmitecociudenREDCIT25";
-const ADMIN_PASSWORD = "DocumentacioncitmitecociudenREDCIT25";
+const ADMIN_PASSWORD = "NodocitmitecociudenOT25";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
