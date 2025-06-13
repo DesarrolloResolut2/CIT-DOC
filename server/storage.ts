@@ -43,7 +43,7 @@ export class MemStorage implements IStorage {
         nombre: "CIT Madrid",
         ubicacion: "Madrid",
         region: "Comunidad de Madrid",
-        lineasTrabajo: ["Innovación", "Tecnología", "I+D+i"],
+        lineasTrabajo: [],
         visible: true
       },
       {
@@ -51,7 +51,7 @@ export class MemStorage implements IStorage {
         nombre: "CIT Barcelona",
         ubicacion: "Barcelona",
         region: "Cataluña",
-        lineasTrabajo: ["Biotecnología", "Salud", "Farmacia"],
+        lineasTrabajo: [],
         visible: true
       },
       {
@@ -59,7 +59,7 @@ export class MemStorage implements IStorage {
         nombre: "CIT Valencia",
         ubicacion: "Valencia",
         region: "Comunidad Valenciana",
-        lineasTrabajo: ["Agroalimentario", "Sostenibilidad", "Medio Ambiente"],
+        lineasTrabajo: [],
         visible: true
       },
       {
@@ -67,7 +67,7 @@ export class MemStorage implements IStorage {
         nombre: "CIT Sevilla",
         ubicacion: "Sevilla",
         region: "Andalucía",
-        lineasTrabajo: ["Energías Renovables", "Solar", "Eficiencia"],
+        lineasTrabajo: [],
         visible: true
       },
       {
@@ -75,7 +75,7 @@ export class MemStorage implements IStorage {
         nombre: "CIT Bilbao",
         ubicacion: "Bilbao",
         region: "País Vasco",
-        lineasTrabajo: ["Industrial", "Manufactura", "Metalurgia"],
+        lineasTrabajo: [],
         visible: true
       },
       {

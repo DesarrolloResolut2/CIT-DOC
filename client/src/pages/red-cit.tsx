@@ -1,10 +1,11 @@
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useState, useMemo, useCallback } from "react";
-import { FileText, Building, Plus, Search, Eye, EyeOff, LogOut } from "lucide-react";
+import { FileText, Building, Plus, Search, Eye, EyeOff, LogOut, Edit } from "lucide-react";
 import redCitLogo from "@assets/REDCIT_H_POS_COMP_RGB_versión digital (2) (2)_1749727144420.png";
 import CentroCard from "@/components/centro-card";
 import DocumentsModal from "@/components/documents-modal";
 import CreateCentroModal from "@/components/create-centro-modal";
+import EditCentroModal from "@/components/edit-centro-modal";
 import AuthButton from "@/components/auth-button";
 import { useAuth } from "@/contexts/auth-context";
 import { Button } from "@/components/ui/button";
@@ -24,6 +25,9 @@ export default function RedCit() {
   
   // Estado para el modal de crear centro
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  
+  // Estado para el modal de editar centro
+  const [selectedCentroForEdit, setSelectedCentroForEdit] = useState<Centro | null>(null);
   
   // Estado para la búsqueda
   const [searchTerm, setSearchTerm] = useState("");
@@ -252,21 +256,33 @@ export default function RedCit() {
                 {/* Controles de administrador - solo visible para usuarios autenticados */}
                 {isAdminAuthenticated && (
                   <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="h-8 w-8 p-0"
-                      onClick={() => handleToggleVisibility(centro.id)}
-                      disabled={toggleVisibilityMutation.isPending}
-                    >
-                      {toggleVisibilityMutation.isPending ? (
-                        <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-gray-600"></div>
-                      ) : centro.visible ? (
-                        <Eye className="h-4 w-4" />
-                      ) : (
-                        <EyeOff className="h-4 w-4" />
-                      )}
-                    </Button>
+                    <div className="flex gap-1">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-8 w-8 p-0"
+                        onClick={() => setSelectedCentroForEdit(centro)}
+                        title="Editar centro"
+                      >
+                        <Edit className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-8 w-8 p-0"
+                        onClick={() => handleToggleVisibility(centro.id)}
+                        disabled={toggleVisibilityMutation.isPending}
+                        title={centro.visible ? "Ocultar centro" : "Mostrar centro"}
+                      >
+                        {toggleVisibilityMutation.isPending ? (
+                          <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-gray-600"></div>
+                        ) : centro.visible ? (
+                          <Eye className="h-4 w-4" />
+                        ) : (
+                          <EyeOff className="h-4 w-4" />
+                        )}
+                      </Button>
+                    </div>
                   </div>
                 )}
                 
@@ -309,6 +325,13 @@ export default function RedCit() {
       <CreateCentroModal
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
+      />
+
+      {/* Modal de Editar Centro */}
+      <EditCentroModal
+        centro={selectedCentroForEdit}
+        isOpen={!!selectedCentroForEdit}
+        onClose={() => setSelectedCentroForEdit(null)}
       />
     </div>
   );
