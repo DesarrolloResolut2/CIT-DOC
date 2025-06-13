@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { X, Building, CloudUpload, FileText, Download, Trash2, AlertTriangle, Lock } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
@@ -262,7 +262,9 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
               <DialogTitle className="text-xl font-bold text-gray-900" style={{ fontFamily: 'Inter, sans-serif' }}>
                 {centro.nombre}
               </DialogTitle>
-              <p className="text-sm text-gray-600 mt-1">Gestión de documentos</p>
+              <DialogDescription className="text-sm text-gray-600 mt-1">
+                Gestión de documentos del centro {centro.ubicacion}
+              </DialogDescription>
             </div>
           </div>
         </DialogHeader>
