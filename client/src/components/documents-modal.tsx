@@ -167,11 +167,11 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
       return;
     }
 
-    // Validar tamaño (10MB)
-    if (file.size > 10 * 1024 * 1024) {
+    // Validar tamaño (50MB para consistencia con backend)
+    if (file.size > 50 * 1024 * 1024) {
       toast({
         title: "Archivo muy grande",
-        description: "El archivo debe ser menor a 10MB.",
+        description: "El archivo debe ser menor a 50MB.",
         variant: "destructive",
       });
       return;
@@ -306,7 +306,7 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
                   </div>
                   <div className="text-xs text-gray-500">
                     <p>Formatos soportados: PDF</p>
-                    <p>Tamaño máximo: 10MB</p>
+                    <p>Tamaño máximo: 50MB</p>
                   </div>
                 </div>
                 <input
