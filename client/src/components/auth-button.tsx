@@ -32,7 +32,7 @@ export default function AuthButton() {
     } else {
       toast({
         title: "Contraseña incorrecta",
-        description: "La contraseña esperada es: NodocitmitecociudenOT25",
+        description: "La contraseña ingresada no es válida.",
         variant: "destructive",
       });
     }
