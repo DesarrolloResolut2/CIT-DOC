@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useState, useMemo, useCallback } from "react";
-import { FileText, Building, Plus, Search, Eye, EyeOff } from "lucide-react";
+import { FileText, Building, Plus, Search, Eye, EyeOff, LogOut } from "lucide-react";
 import redCitLogo from "@assets/REDCIT_H_POS_COMP_RGB_versión digital (2) (2)_1749727144420.png";
 import CentroCard from "@/components/centro-card";
 import DocumentsModal from "@/components/documents-modal";
@@ -29,7 +29,7 @@ export default function RedCit() {
   const [searchTerm, setSearchTerm] = useState("");
   
   // Contexto de autenticación
-  const { isAdminAuthenticated } = useAuth();
+  const { isAdminAuthenticated, logout } = useAuth();
   
   // Hook para acceder al query client
   const queryClient = useQueryClient();
@@ -142,7 +142,24 @@ export default function RedCit() {
             
             {/* Controles de la derecha */}
             <div className="flex items-center space-x-4">
-              {/* Botón de autenticación - siempre visible */}
+              {/* Botón de cerrar sesión */}
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  logout();
+                  toast({
+                    title: "Sesión cerrada",
+                    description: "Has salido de CIT DOCS correctamente.",
+                  });
+                }}
+                className="flex items-center gap-2 text-gray-600 hover:text-gray-900"
+              >
+                <LogOut className="h-4 w-4" />
+                Salir
+              </Button>
+              
+              {/* Botón de autenticación de administrador */}
               <AuthButton />
               
               {/* Indicador de sección activa */}
