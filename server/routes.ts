@@ -119,12 +119,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Centro no encontrado" });
       }
 
+      // Leer el archivo y convertirlo a base64
+      const fileBuffer = fs.readFileSync(req.file.path);
+      const base64Content = fileBuffer.toString('base64');
+      
       // Crear el documento en la base de datos
       const documentoData = {
         centroId: req.params.id,
         nombre: req.file.originalname,
         nombreArchivo: req.file.originalname,
-        rutaArchivo: req.file.path,
+        contenido: base64Content,
         tamano: req.file.size,
       };
 
@@ -136,6 +140,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const documento = await storage.createDocumento(resultado.data);
+      
+      // Limpiar el archivo temporal
+      fs.unlinkSync(req.file.path);
+      
       res.status(201).json(documento);
     } catch (error) {
       // Eliminar archivo subido en caso de error
@@ -154,22 +162,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Documento no encontrado" });
       }
 
-      // Verificar que el archivo existe
-      if (!fs.existsSync(documento.rutaArchivo)) {
-        // Si el archivo no existe, eliminar el registro huérfano de la base de datos
-        await storage.deleteDocumento(parseInt(req.params.id));
-        return res.status(404).json({ 
-          message: "Archivo no encontrado. El documento ha sido eliminado del sistema.",
-          deleted: true 
-        });
-      }
+      // Convertir base64 a buffer
+      const fileBuffer = Buffer.from(documento.contenido, 'base64');
 
       // Configurar headers para descarga
-      res.setHeader("Content-Disposition", `attachment; filename="${documento.nombreArchivo}"`);
-      res.setHeader("Content-Type", "application/pdf");
-
-      // Enviar archivo
-      res.sendFile(path.resolve(documento.rutaArchivo));
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', `attachment; filename="${documento.nombreArchivo}"`);
+      res.setHeader('Content-Length', fileBuffer.length.toString());
+      
+      // Enviar el archivo
+      res.send(fileBuffer);
     } catch (error) {
       console.error("Error al descargar documento:", error);
       res.status(500).json({ message: "Error al descargar documento" });
@@ -182,11 +184,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const documento = await storage.getDocumento(parseInt(req.params.id));
       if (!documento) {
         return res.status(404).json({ message: "Documento no encontrado" });
-      }
-
-      // Eliminar archivo del sistema de archivos
-      if (fs.existsSync(documento.rutaArchivo)) {
-        fs.unlinkSync(documento.rutaArchivo);
       }
 
       // Eliminar documento de la base de datos
@@ -246,10 +243,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Obtener y eliminar todos los documentos del centro
       const documentos = await storage.getDocumentosByCentro(req.params.id);
       for (const documento of documentos) {
-        // Eliminar archivo del sistema de archivos
-        if (fs.existsSync(documento.rutaArchivo)) {
-          fs.unlinkSync(documento.rutaArchivo);
-        }
         // Eliminar documento de la base de datos
         await storage.deleteDocumento(documento.id);
       }
