@@ -18,7 +18,7 @@ export const documentos = pgTable("documentos", {
   centroId: text("centro_id").notNull().references(() => centros.id),
   nombre: text("nombre").notNull(),
   nombreArchivo: text("nombre_archivo").notNull(), // nombre original del archivo
-  rutaArchivo: text("ruta_archivo").notNull(), // ruta donde se almacena el archivo
+  contenido: text("contenido").notNull(), // contenido del archivo en base64
   tamano: integer("tamano").notNull(), // tamaño en bytes
   fechaSubida: timestamp("fecha_subida").defaultNow().notNull(),
 });
