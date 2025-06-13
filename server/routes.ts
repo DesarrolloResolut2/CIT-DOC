@@ -7,6 +7,38 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 
+// Rate limiting para prevenir ataques
+const authAttempts = new Map<string, { count: number; lastAttempt: number }>();
+const RATE_LIMIT_WINDOW = 15 * 60 * 1000; // 15 minutos
+const MAX_AUTH_ATTEMPTS = 5;
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const attempts = authAttempts.get(ip);
+  
+  if (!attempts) {
+    authAttempts.set(ip, { count: 1, lastAttempt: now });
+    return true;
+  }
+  
+  if (now - attempts.lastAttempt > RATE_LIMIT_WINDOW) {
+    authAttempts.set(ip, { count: 1, lastAttempt: now });
+    return true;
+  }
+  
+  if (attempts.count >= MAX_AUTH_ATTEMPTS) {
+    return false;
+  }
+  
+  attempts.count++;
+  attempts.lastAttempt = now;
+  return true;
+}
+
+function sanitizeInput(input: string): string {
+  return input.trim().replace(/[<>'"&]/g, '');
+}
+
 // Configuración de multer para manejo de archivos
 const uploadDir = path.join(process.cwd(), "uploads");
 
@@ -135,6 +167,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       if (!req.file) {
         return res.status(400).json({ message: "No se ha subido ningún archivo" });
+      }
+
+      // Validación adicional de archivo PDF
+      if (!req.file.originalname.toLowerCase().endsWith('.pdf')) {
+        fs.unlinkSync(req.file.path);
+        return res.status(400).json({ message: "Solo se permiten archivos PDF" });
       }
 
       // Verificar que el centro existe

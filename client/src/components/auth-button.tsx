@@ -20,19 +20,27 @@ export default function AuthButton() {
     // Simular un pequeño delay para UX
     await new Promise(resolve => setTimeout(resolve, 500));
 
-    const success = adminLogin(password);
-    
-    if (success) {
+    try {
+      const success = await adminLogin(password);
+      
+      if (success) {
+        toast({
+          title: "Acceso concedido",
+          description: "Ahora tienes acceso completo al sistema.",
+        });
+        setIsOpen(false);
+        setPassword("");
+      } else {
+        toast({
+          title: "Contraseña incorrecta",
+          description: "La contraseña ingresada no es válida.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
       toast({
-        title: "Acceso concedido",
-        description: "Ahora tienes acceso completo al sistema.",
-      });
-      setIsOpen(false);
-      setPassword("");
-    } else {
-      toast({
-        title: "Contraseña incorrecta",
-        description: "La contraseña ingresada no es válida.",
+        title: "Error de conexión",
+        description: "No se pudo conectar con el servidor.",
         variant: "destructive",
       });
     }
