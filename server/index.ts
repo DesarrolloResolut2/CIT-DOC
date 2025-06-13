@@ -20,6 +20,33 @@ app.use((req, res, next) => {
   }
 });
 
+// Middleware para manejar codificación de URLs problemática
+app.use('/api/centros/:id', (req, res, next) => {
+  try {
+    // Normalizar el ID del centro para evitar problemas de codificación
+    const originalId = req.params.id;
+    let normalizedId = originalId;
+    
+    // Intentar decodificar múltiples veces si es necesario
+    try {
+      normalizedId = decodeURIComponent(originalId);
+      if (normalizedId.includes('%')) {
+        normalizedId = decodeURIComponent(normalizedId);
+      }
+    } catch (decodeError) {
+      // Si falla la decodificación, mantener el ID original
+      normalizedId = originalId;
+    }
+    
+    // Reemplazar el parámetro con el ID normalizado
+    req.params.id = normalizedId;
+    next();
+  } catch (error) {
+    console.error('Error en middleware de codificación:', error);
+    next(error);
+  }
+});
+
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: false, limit: '50mb' }));
 

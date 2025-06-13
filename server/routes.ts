@@ -189,23 +189,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/centros/:id/documentos", async (req, res) => {
     try {
       const centroId = req.params.id;
+      console.log("Buscando documentos para centro:", centroId);
       
       // Validar parámetro
       if (!centroId) {
+        console.log("Error: ID de centro faltante");
         return res.status(400).json({ message: "ID de centro requerido" });
       }
+      
+      // Decodificar el ID para debug
+      let decodedId = centroId;
+      try {
+        decodedId = decodeURIComponent(centroId);
+        if (decodedId.includes('%')) {
+          decodedId = decodeURIComponent(decodedId);
+        }
+      } catch (decodeError) {
+        console.log("Error al decodificar ID:", decodeError);
+      }
+      
+      console.log("ID original:", centroId, "ID decodificado:", decodedId);
       
       // Verificar que el centro existe
       const centro = await storage.getCentro(centroId);
       if (!centro) {
+        console.log("Centro no encontrado:", centroId);
         return res.status(404).json({ message: "Centro no encontrado" });
       }
       
+      console.log("Centro encontrado:", centro.id);
+      
       const documentos = await storage.getDocumentosByCentro(centroId);
+      console.log("Documentos encontrados:", documentos.length);
+      
       res.json(documentos);
     } catch (error) {
-      console.error("Error en ruta de documentos:", error);
-      res.status(500).json({ message: "Error al obtener documentos" });
+      const errorMessage = error instanceof Error ? error.message : 'Error desconocido';
+      const errorStack = error instanceof Error ? error.stack : undefined;
+      
+      console.error("Error en ruta de documentos:", {
+        centroId: req.params.id,
+        error: errorMessage,
+        stack: errorStack
+      });
+      res.status(500).json({ 
+        message: "Error al obtener documentos",
+        centroId: req.params.id 
+      });
     }
   });
 

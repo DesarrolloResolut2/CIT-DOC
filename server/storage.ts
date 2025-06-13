@@ -380,21 +380,25 @@ export class DatabaseStorage implements IStorage {
   async getCentro(id: string): Promise<Centro | undefined> {
     try {
       // Validar y sanitizar el ID antes de la consulta
-      if (!id || typeof id !== 'string' || id.length > 50) {
+      if (!id || typeof id !== 'string' || id.length > 100) {
         return undefined;
       }
       
-      // Decodificar URL y normalizar
-      const decodedId = decodeURIComponent(id.trim());
-      
-      // Buscar primero por ID exacto
-      let [centro] = await db.select().from(centros).where(eq(centros.id, decodedId));
-      
-      // Si no se encuentra, buscar por ID en minúsculas
-      if (!centro) {
-        const lowerCaseId = decodedId.toLowerCase();
-        [centro] = await db.select().from(centros).where(eq(centros.id, lowerCaseId));
+      // Decodificar URL múltiples veces para manejar doble codificación
+      let decodedId = id.trim();
+      try {
+        decodedId = decodeURIComponent(decodedId);
+        // Intentar decodificar otra vez por si está doblemente codificado
+        if (decodedId.includes('%')) {
+          decodedId = decodeURIComponent(decodedId);
+        }
+      } catch (decodeError) {
+        // Si falla la decodificación, usar el ID original
+        decodedId = id.trim();
       }
+      
+      // Buscar por ID exacto
+      const [centro] = await db.select().from(centros).where(eq(centros.id, decodedId));
       
       return centro || undefined;
     } catch (error) {
@@ -438,17 +442,24 @@ export class DatabaseStorage implements IStorage {
         return [];
       }
       
-      // Decodificar URL y normalizar
-      const decodedId = decodeURIComponent(centroId.trim());
+      // Decodificar URL múltiples veces para manejar doble codificación
+      let decodedId = centroId.trim();
+      try {
+        decodedId = decodeURIComponent(decodedId);
+        // Intentar decodificar otra vez por si está doblemente codificado
+        if (decodedId.includes('%')) {
+          decodedId = decodeURIComponent(decodedId);
+        }
+      } catch (decodeError) {
+        // Si falla la decodificación, usar el ID original
+        decodedId = centroId.trim();
+      }
       
-      // Verificar que el centro existe para obtener el ID correcto
-      const centro = await this.getCentro(centroId);
-      const actualId = centro ? centro.id : decodedId;
-      
+      // Usar el ID decodificado directamente para la consulta
       const docs = await db
         .select()
         .from(documentos)
-        .where(eq(documentos.centroId, actualId))
+        .where(eq(documentos.centroId, decodedId))
         .orderBy(documentos.fechaSubida);
         
       return docs.reverse(); // Mostrar más recientes primero
