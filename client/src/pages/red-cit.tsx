@@ -42,16 +42,24 @@ export default function RedCit() {
     queryKey: isAdminAuthenticated ? ["/api/centros"] : ["/api/centros/visibles"],
   });
 
-  // Filtrar centros por búsqueda de ID con debouncing
+  // Filtrar y ordenar centros por búsqueda y ubicación alfabéticamente
   const filteredCentros = useMemo(() => {
-    if (!searchTerm.trim()) return centros;
+    let filtered = centros;
     
-    const searchLower = searchTerm.toLowerCase().trim();
-    return centros.filter(centro => 
-      centro.id.toLowerCase().includes(searchLower) ||
-      centro.nombre.toLowerCase().includes(searchLower) ||
-      centro.ubicacion.toLowerCase().includes(searchLower) ||
-      centro.region.toLowerCase().includes(searchLower)
+    // Aplicar filtro de búsqueda si existe
+    if (searchTerm.trim()) {
+      const searchLower = searchTerm.toLowerCase().trim();
+      filtered = centros.filter(centro => 
+        centro.id.toLowerCase().includes(searchLower) ||
+        centro.nombre.toLowerCase().includes(searchLower) ||
+        centro.ubicacion.toLowerCase().includes(searchLower) ||
+        centro.region.toLowerCase().includes(searchLower)
+      );
+    }
+    
+    // Ordenar alfabéticamente por ubicación
+    return filtered.sort((a, b) => 
+      a.ubicacion.localeCompare(b.ubicacion, 'es', { sensitivity: 'base' })
     );
   }, [centros, searchTerm]);
 
