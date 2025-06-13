@@ -17,7 +17,7 @@ interface CentroCardProps {
  * Muestra información básica del centro y contador de documentos
  */
 export default function CentroCard({ centro, onViewDocuments }: CentroCardProps) {
-  const { isAuthenticated } = useAuth();
+  const { isAdminAuthenticated } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -104,7 +104,7 @@ export default function CentroCard({ centro, onViewDocuments }: CentroCardProps)
           </Button>
           
           {/* Botón eliminar - solo para usuarios autenticados */}
-          {isAuthenticated && (
+          {isAdminAuthenticated && (
             <Button
               onClick={handleDelete}
               disabled={deleteMutation.isPending}

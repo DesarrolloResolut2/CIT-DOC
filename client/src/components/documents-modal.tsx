@@ -29,7 +29,7 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
   const [isDragActive, setIsDragActive] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
-  const { isAuthenticated } = useAuth();
+  const { isAdminAuthenticated } = useAuth();
 
   // Consulta para obtener documentos del centro
   const { data: documentos = [], isLoading } = useQuery<Documento[]>({
@@ -148,7 +148,7 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
   // Validar y subir archivo
   const handleFileUpload = (file: File) => {
     // Verificar autenticación
-    if (!isAuthenticated) {
+    if (!isAdminAuthenticated) {
       toast({
         title: "Acceso restringido",
         description: "Necesitas iniciar sesión como administrador para subir documentos.",
@@ -236,7 +236,7 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
   // Eliminar documento
   const handleDelete = (documento: Documento) => {
     // Verificar autenticación
-    if (!isAuthenticated) {
+    if (!isAdminAuthenticated) {
       toast({
         title: "Acceso restringido",
         description: "Necesitas iniciar sesión como administrador para eliminar documentos.",
@@ -269,7 +269,7 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
 
         <div className="space-y-8">
           {/* Área de subida de archivos - solo visible para usuarios autenticados */}
-          {isAuthenticated && (
+          {isAdminAuthenticated && (
             <div>
               <h4 className="text-lg font-semibold text-gray-900 mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>
                 Subir Documento
@@ -357,7 +357,7 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
                     Aún no hay documentos
                   </h5>
                   <p className="text-gray-600">
-                    {isAuthenticated 
+                    {isAdminAuthenticated 
                       ? "Sube el primer documento para este centro" 
                       : "Este centro no tiene documentos disponibles"}
                   </p>
@@ -393,7 +393,7 @@ export default function DocumentsModal({ centro, isOpen, onClose }: DocumentsMod
                         <Download className="h-4 w-4" />
                       </Button>
                       {/* Botón de eliminar - solo para usuarios autenticados */}
-                      {isAuthenticated && (
+                      {isAdminAuthenticated && (
                         <Button
                           variant="ghost"
                           size="sm"
