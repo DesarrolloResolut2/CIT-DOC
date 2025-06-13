@@ -41,7 +41,33 @@ const upload = multer({
   }
 });
 
+// Contraseñas del sistema (en producción deben estar en variables de entorno)
+const APP_PASSWORD = process.env.APP_PASSWORD || "DocumentacioncitmitecociudenREDCIT25";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "NodocitmitecociudenOT25";
+
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Rutas de autenticación
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const { password } = req.body;
+      
+      if (!password) {
+        return res.status(400).json({ message: "Contraseña requerida" });
+      }
+
+      if (password === APP_PASSWORD) {
+        return res.json({ success: true, isAdmin: false });
+      }
+      
+      if (password === ADMIN_PASSWORD) {
+        return res.json({ success: true, isAdmin: true });
+      }
+      
+      return res.status(401).json({ message: "Contraseña incorrecta" });
+    } catch (error) {
+      res.status(500).json({ message: "Error interno del servidor" });
+    }
+  });
   // Ruta para obtener solo centros visibles (para vista pública) - debe ir antes de la ruta dinámica
   app.get("/api/centros/visibles", async (req, res) => {
     try {

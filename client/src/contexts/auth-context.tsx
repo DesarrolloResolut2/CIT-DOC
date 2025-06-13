@@ -3,8 +3,8 @@ import { createContext, useContext, useState, useEffect } from "react";
 interface AuthContextType {
   isLoggedIn: boolean;
   isAdminAuthenticated: boolean;
-  login: (password: string) => boolean;
-  adminLogin: (password: string) => boolean;
+  login: (password: string) => Promise<boolean>;
+  adminLogin: (password: string) => Promise<boolean>;
   logout: () => void;
   adminLogout: () => void;
   clearAllAuth: () => void;
@@ -12,9 +12,7 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Contraseñas fijas para el sistema
-const APP_PASSWORD = "DocumentacioncitmitecociudenREDCIT25";
-const ADMIN_PASSWORD = "NodocitmitecociudenOT25";
+// Las contraseñas se verifican en el servidor por seguridad
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -33,22 +31,52 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const login = (password: string): boolean => {
-    if (password === APP_PASSWORD) {
-      setIsLoggedIn(true);
-      localStorage.setItem("cit-app-auth", "true");
-      return true;
+  const login = async (password: string): Promise<boolean> => {
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      
+      if (response.ok) {
+        const data = await response.json();
+        setIsLoggedIn(true);
+        localStorage.setItem("cit-app-auth", "true");
+        
+        if (data.isAdmin) {
+          setIsAdminAuthenticated(true);
+          localStorage.setItem("cit-admin-auth", "true");
+        }
+        
+        return true;
+      }
+      return false;
+    } catch (error) {
+      return false;
     }
-    return false;
   };
 
-  const adminLogin = (password: string): boolean => {
-    if (password === ADMIN_PASSWORD) {
-      setIsAdminAuthenticated(true);
-      localStorage.setItem("cit-admin-auth", "true");
-      return true;
+  const adminLogin = async (password: string): Promise<boolean> => {
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      
+      if (response.ok) {
+        const data = await response.json();
+        if (data.isAdmin) {
+          setIsAdminAuthenticated(true);
+          localStorage.setItem("cit-admin-auth", "true");
+          return true;
+        }
+      }
+      return false;
+    } catch (error) {
+      return false;
     }
-    return false;
   };
 
   const logout = () => {

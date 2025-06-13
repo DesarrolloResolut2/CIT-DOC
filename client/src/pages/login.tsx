@@ -35,7 +35,7 @@ export default function Login() {
     // Simular un pequeño delay para UX
     await new Promise(resolve => setTimeout(resolve, 800));
 
-    const success = login(password);
+    const success = await login(password);
     
     if (success) {
       toast({
