@@ -1,30 +1,49 @@
 import { createContext, useContext, useState, useEffect } from "react";
 
 interface AuthContextType {
-  isAuthenticated: boolean;
+  isLoggedIn: boolean;
+  isAdminAuthenticated: boolean;
   login: (password: string) => boolean;
+  adminLogin: (password: string) => boolean;
   logout: () => void;
+  adminLogout: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Contraseña fija para el sistema
-const ADMIN_PASSWORD = "NodocitmitecociudenOT25";
+// Contraseñas fijas para el sistema
+const APP_PASSWORD = "DocumentacioncitmitecociudenREDCIT25";
+const ADMIN_PASSWORD = "DocumentacioncitmitecociudenREDCIT25";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
 
-  // Verificar si hay una sesión guardada al cargar
+  // Verificar si hay sesiones guardadas al cargar
   useEffect(() => {
-    const savedAuth = localStorage.getItem("cit-admin-auth");
-    if (savedAuth === "true") {
-      setIsAuthenticated(true);
+    const savedAppAuth = localStorage.getItem("cit-app-auth");
+    const savedAdminAuth = localStorage.getItem("cit-admin-auth");
+    
+    if (savedAppAuth === "true") {
+      setIsLoggedIn(true);
+    }
+    if (savedAdminAuth === "true") {
+      setIsAdminAuthenticated(true);
     }
   }, []);
 
   const login = (password: string): boolean => {
+    if (password === APP_PASSWORD) {
+      setIsLoggedIn(true);
+      localStorage.setItem("cit-app-auth", "true");
+      return true;
+    }
+    return false;
+  };
+
+  const adminLogin = (password: string): boolean => {
     if (password === ADMIN_PASSWORD) {
-      setIsAuthenticated(true);
+      setIsAdminAuthenticated(true);
       localStorage.setItem("cit-admin-auth", "true");
       return true;
     }
@@ -32,12 +51,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = () => {
-    setIsAuthenticated(false);
+    setIsLoggedIn(false);
+    setIsAdminAuthenticated(false);
+    localStorage.removeItem("cit-app-auth");
+    localStorage.removeItem("cit-admin-auth");
+  };
+
+  const adminLogout = () => {
+    setIsAdminAuthenticated(false);
     localStorage.removeItem("cit-admin-auth");
   };
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
+    <AuthContext.Provider value={{ 
+      isLoggedIn, 
+      isAdminAuthenticated, 
+      login, 
+      adminLogin, 
+      logout, 
+      adminLogout 
+    }}>
       {children}
     </AuthContext.Provider>
   );

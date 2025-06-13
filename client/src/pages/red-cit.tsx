@@ -29,7 +29,7 @@ export default function RedCit() {
   const [searchTerm, setSearchTerm] = useState("");
   
   // Contexto de autenticación
-  const { isAuthenticated } = useAuth();
+  const { isAdminAuthenticated } = useAuth();
   
   // Hook para acceder al query client
   const queryClient = useQueryClient();
@@ -39,7 +39,7 @@ export default function RedCit() {
 
   // Consulta para obtener centros - solo visibles si no es admin, todos si es admin
   const { data: centros = [], isLoading } = useQuery<Centro[]>({
-    queryKey: isAuthenticated ? ["/api/centros"] : ["/api/centros/visibles"],
+    queryKey: isAdminAuthenticated ? ["/api/centros"] : ["/api/centros/visibles"],
   });
 
   // Filtrar centros por búsqueda de ID con debouncing
@@ -179,7 +179,7 @@ export default function RedCit() {
             </div>
             
             {/* Botones de administración - solo visibles para usuarios autenticados */}
-            {isAuthenticated && (
+            {isAdminAuthenticated && (
               <div className="flex space-x-2">
                 <Button
                   variant="outline"
@@ -225,7 +225,7 @@ export default function RedCit() {
                 />
                 
                 {/* Controles de administrador - solo visible para usuarios autenticados */}
-                {isAuthenticated && (
+                {isAdminAuthenticated && (
                   <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
                     <Button
                       variant="outline"
@@ -246,7 +246,7 @@ export default function RedCit() {
                 )}
                 
                 {/* Indicador de visibilidad para administradores */}
-                {isAuthenticated && !centro.visible && (
+                {isAdminAuthenticated && !centro.visible && (
                   <div className="absolute top-2 left-2 bg-gray-500 text-white text-xs px-2 py-1 rounded">
                     Oculto
                   </div>

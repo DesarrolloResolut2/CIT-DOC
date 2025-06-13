@@ -7,7 +7,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { useToast } from "@/hooks/use-toast";
 
 export default function AuthButton() {
-  const { isAuthenticated, login, logout } = useAuth();
+  const { isAdminAuthenticated, adminLogin, adminLogout } = useAuth();
   const { toast } = useToast();
   const [isOpen, setIsOpen] = useState(false);
   const [password, setPassword] = useState("");
@@ -20,7 +20,7 @@ export default function AuthButton() {
     // Simular un pequeño delay para UX
     await new Promise(resolve => setTimeout(resolve, 500));
 
-    const success = login(password);
+    const success = adminLogin(password);
     
     if (success) {
       toast({
@@ -41,14 +41,14 @@ export default function AuthButton() {
   };
 
   const handleLogout = () => {
-    logout();
+    adminLogout();
     toast({
       title: "Sesión cerrada",
       description: "Has salido del modo administrador.",
     });
   };
 
-  if (isAuthenticated) {
+  if (isAdminAuthenticated) {
     return (
       <Button
         variant="outline"
