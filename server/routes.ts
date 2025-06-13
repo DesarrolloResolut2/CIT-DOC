@@ -162,6 +162,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Documento no encontrado" });
       }
 
+      // Verificar que el documento tiene contenido
+      if (!documento.contenido) {
+        // Si no tiene contenido, eliminar el registro huérfano
+        await storage.deleteDocumento(parseInt(req.params.id));
+        return res.status(404).json({ 
+          message: "Archivo no encontrado. El documento ha sido eliminado del sistema.",
+          deleted: true 
+        });
+      }
+
       // Convertir base64 a buffer
       const fileBuffer = Buffer.from(documento.contenido, 'base64');
 
