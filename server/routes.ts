@@ -65,7 +65,17 @@ const upload = multer({
   },
   fileFilter: (req, file, cb) => {
     // Validar archivos PDF tanto por MIME type como por extensión
-    if (file.mimetype === "application/pdf" && file.originalname.toLowerCase().endsWith('.pdf')) {
+    const allowedMimeTypes = ['application/pdf'];
+    const allowedExtensions = ['.pdf'];
+    const fileExtension = path.extname(file.originalname).toLowerCase();
+    
+    // Validar nombre de archivo para prevenir path traversal
+    if (file.originalname.includes('..') || file.originalname.includes('/') || file.originalname.includes('\\')) {
+      cb(new Error("Nombre de archivo no válido"));
+      return;
+    }
+    
+    if (allowedMimeTypes.includes(file.mimetype) && allowedExtensions.includes(fileExtension)) {
       cb(null, true);
     } else {
       cb(new Error("Solo se permiten archivos PDF válidos"));
@@ -81,22 +91,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Rutas de autenticación
   app.post("/api/auth/login", async (req, res) => {
     try {
+      const clientIp = req.ip || req.connection.remoteAddress || 'unknown';
+      
+      // Rate limiting
+      if (!checkRateLimit(clientIp)) {
+        return res.status(429).json({ 
+          message: "Demasiados intentos de acceso. Intenta nuevamente en 15 minutos." 
+        });
+      }
+      
       const { password } = req.body;
       
-      if (!password) {
+      if (!password || typeof password !== 'string') {
         return res.status(400).json({ message: "Contraseña requerida" });
       }
 
-      if (password === APP_PASSWORD) {
+      // Sanitizar contraseña
+      const sanitizedPassword = password.trim();
+      
+      if (sanitizedPassword.length > 100) {
+        return res.status(400).json({ message: "Contraseña demasiado larga" });
+      }
+
+      if (sanitizedPassword === APP_PASSWORD) {
         return res.json({ success: true, isAdmin: false });
       }
       
-      if (password === ADMIN_PASSWORD) {
+      if (sanitizedPassword === ADMIN_PASSWORD) {
         return res.json({ success: true, isAdmin: true });
       }
       
       return res.status(401).json({ message: "Contraseña incorrecta" });
     } catch (error) {
+      console.error("Error en autenticación:", error);
       res.status(500).json({ message: "Error interno del servidor" });
     }
   });

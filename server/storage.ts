@@ -315,8 +315,19 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getCentro(id: string): Promise<Centro | undefined> {
-    const [centro] = await db.select().from(centros).where(eq(centros.id, id));
-    return centro || undefined;
+    try {
+      // Validar y sanitizar el ID antes de la consulta
+      if (!id || typeof id !== 'string' || id.length > 50) {
+        return undefined;
+      }
+      
+      const sanitizedId = id.trim().toLowerCase();
+      const [centro] = await db.select().from(centros).where(eq(centros.id, sanitizedId));
+      return centro || undefined;
+    } catch (error) {
+      console.error("Error al obtener centro:", error);
+      return undefined;
+    }
   }
 
   async toggleCentroVisibility(id: string): Promise<boolean> {
@@ -356,11 +367,30 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createDocumento(insertDocumento: InsertDocumento): Promise<Documento> {
-    const [documento] = await db
-      .insert(documentos)
-      .values(insertDocumento)
-      .returning();
-    return documento;
+    try {
+      // Validar datos antes de insertar
+      if (!insertDocumento.centroId || !insertDocumento.nombre || !insertDocumento.contenido) {
+        throw new Error("Datos de documento incompletos");
+      }
+      
+      // Verificar tamaño del contenido base64 (límite 50MB)
+      if (insertDocumento.contenido.length > 67108864) { // ~50MB en base64
+        throw new Error("Archivo demasiado grande");
+      }
+      
+      const [documento] = await db
+        .insert(documentos)
+        .values({
+          ...insertDocumento,
+          nombre: insertDocumento.nombre.substring(0, 255), // Limitar nombre
+          nombreArchivo: insertDocumento.nombreArchivo.substring(0, 255)
+        })
+        .returning();
+      return documento;
+    } catch (error) {
+      console.error("Error al crear documento:", error);
+      throw error;
+    }
   }
 
   async deleteDocumento(id: number): Promise<boolean> {
