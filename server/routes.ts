@@ -188,9 +188,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Ruta para obtener documentos de un centro
   app.get("/api/centros/:id/documentos", async (req, res) => {
     try {
-      const documentos = await storage.getDocumentosByCentro(req.params.id);
+      const centroId = req.params.id;
+      
+      // Validar parámetro
+      if (!centroId) {
+        return res.status(400).json({ message: "ID de centro requerido" });
+      }
+      
+      // Verificar que el centro existe
+      const centro = await storage.getCentro(centroId);
+      if (!centro) {
+        return res.status(404).json({ message: "Centro no encontrado" });
+      }
+      
+      const documentos = await storage.getDocumentosByCentro(centroId);
       res.json(documentos);
     } catch (error) {
+      console.error("Error en ruta de documentos:", error);
       res.status(500).json({ message: "Error al obtener documentos" });
     }
   });

@@ -321,8 +321,18 @@ export class DatabaseStorage implements IStorage {
         return undefined;
       }
       
-      const sanitizedId = id.trim().toLowerCase();
-      const [centro] = await db.select().from(centros).where(eq(centros.id, sanitizedId));
+      // Decodificar URL y normalizar
+      const decodedId = decodeURIComponent(id.trim());
+      
+      // Buscar primero por ID exacto
+      let [centro] = await db.select().from(centros).where(eq(centros.id, decodedId));
+      
+      // Si no se encuentra, buscar por ID en minúsculas
+      if (!centro) {
+        const lowerCaseId = decodedId.toLowerCase();
+        [centro] = await db.select().from(centros).where(eq(centros.id, lowerCaseId));
+      }
+      
       return centro || undefined;
     } catch (error) {
       console.error("Error al obtener centro:", error);
@@ -358,12 +368,31 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getDocumentosByCentro(centroId: string): Promise<Documento[]> {
-    return await db
-      .select()
-      .from(documentos)
-      .where(eq(documentos.centroId, centroId))
-      .orderBy(documentos.fechaSubida)
-      .then(docs => docs.reverse()); // Mostrar más recientes primero
+    try {
+      // Validar y sanitizar centroId
+      if (!centroId || typeof centroId !== 'string') {
+        console.error("ID de centro inválido:", centroId);
+        return [];
+      }
+      
+      // Decodificar URL y normalizar
+      const decodedId = decodeURIComponent(centroId.trim());
+      
+      // Verificar que el centro existe para obtener el ID correcto
+      const centro = await this.getCentro(centroId);
+      const actualId = centro ? centro.id : decodedId;
+      
+      const docs = await db
+        .select()
+        .from(documentos)
+        .where(eq(documentos.centroId, actualId))
+        .orderBy(documentos.fechaSubida);
+        
+      return docs.reverse(); // Mostrar más recientes primero
+    } catch (error) {
+      console.error("Error al obtener documentos para centro:", centroId, error);
+      return [];
+    }
   }
 
   async createDocumento(insertDocumento: InsertDocumento): Promise<Documento> {

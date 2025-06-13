@@ -1,0 +1,939 @@
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Lugo/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Ja%C3%A9n/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Guadalajara/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Alto%20Arag%C3%B3n/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Navarra/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Vall%20d'aran/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Lleida/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Burgos/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Ourense/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Tarragona/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/C%C3%A1ceres/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Castell%C3%B3n/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Asturias/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Soria/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Palencia/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Cuenca/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Teruel/documentos 500 (Internal Server Error)
+(anonymous) @ index-BDr9scyL.js:48
+i @ index-BDr9scyL.js:48
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Promise.then
+(anonymous) @ index-BDr9scyL.js:48
+Promise.catch
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+onSubscribe @ index-BDr9scyL.js:48
+subscribe @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+zx @ index-BDr9scyL.js:38
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+(anonymous) @ index-BDr9scyL.js:40
+setTimeout
+s @ index-BDr9scyL.js:48
+o @ index-BDr9scyL.js:48
+batch @ index-BDr9scyL.js:48
+yn @ index-BDr9scyL.js:48
+setData @ index-BDr9scyL.js:48
+onSuccess @ index-BDr9scyL.js:48
+d @ index-BDr9scyL.js:48
+Promise.then
+S @ index-BDr9scyL.js:48
+start @ index-BDr9scyL.js:48
+fetch @ index-BDr9scyL.js:48
+Di @ index-BDr9scyL.js:48
+setOptions @ index-BDr9scyL.js:48
+(anonymous) @ index-BDr9scyL.js:48
+Fl @ index-BDr9scyL.js:40
+Ps @ index-BDr9scyL.js:40
+mh @ index-BDr9scyL.js:40
+Cr @ index-BDr9scyL.js:38
+ZT @ index-BDr9scyL.js:40
+Tr @ index-BDr9scyL.js:40
+vw @ index-BDr9scyL.js:40
+E @ index-BDr9scyL.js:25
+M @ index-BDr9scyL.js:25Understand this error
+index-BDr9scyL.js:48 
+            
+            
+           GET https://cit-doc.replit.app/api/centros/Le%C3%B3n/documentos 500 (Internal Server Error)
