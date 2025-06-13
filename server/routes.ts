@@ -109,7 +109,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Sanitizar contraseña
       const sanitizedPassword = password.trim();
       
-      if (sanitizedPassword.length > 100) {
+      if (sanitizedPassword.length > 500) {
         return res.status(400).json({ message: "Contraseña demasiado larga" });
       }
 
